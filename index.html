@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiveCue PRO — All-in-One Stage & Band Management App</title>
+  <meta name="description" content="Synced setlists, auto-scroll lyrics & chords, PDF score annotations, Bluetooth pedal support, sound engineer stage plots, and gig splits." />
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #f4f4f5; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .glow-emerald { box-shadow: 0 0 60px -15px rgba(16, 185, 129, 0.32); }
+    .grid-bg {
+      background-image: radial-gradient(rgba(52, 211, 153, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-zinc-950">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 gap-3">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-400 font-black text-base shadow">
+          ♪
+        </div>
+        <span class="text-base sm:text-lg font-black tracking-tight text-white">
+          LiveCue <span class="text-emerald-400">PRO</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-zinc-400">
+        <a href="#showcase" class="hover:text-white transition" data-i18n="navScreens">App Preview</a>
+        <a href="#features" class="hover:text-white transition" data-i18n="navFeatures">Features</a>
+        <a href="#stage" class="hover:text-white transition" data-i18n="navStage">Stage Ready</a>
+        <a href="#download" class="hover:text-white transition" data-i18n="navDownload">Download</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="langToggle" type="button" class="flex items-center gap-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 px-2.5 py-1.5 text-xs font-black text-emerald-300 uppercase transition">
+          🌐 <span id="langLabel">EN</span>
+        </button>
+        <a href="#download" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-3.5 py-2 text-xs font-black text-zinc-950 shadow transition">
+          <span data-i18n="navCta">Get the App</span> <span>→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden grid-bg border-b border-zinc-900">
+    <div class="mx-auto max-w-6xl px-4 pt-14 pb-16 sm:pt-20 sm:pb-24 text-center">
+      <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-[11px] font-black uppercase tracking-wider text-emerald-400 mb-6">
+        <span>✨</span>
+        <span data-i18n="heroBadge">RELEASE 2.3 • iOS, ANDROID & WEB</span>
+      </div>
+
+      <h1 class="mx-auto max-w-4xl text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.1]">
+        <span data-i18n="heroTitle1">Run Your Entire Live Show</span><br />
+        <span class="text-emerald-400" data-i18n="heroTitle2">From One Stage-Ready App.</span>
+      </h1>
+
+      <p class="mx-auto mt-5 max-w-2xl text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="heroSub">
+        Synced setlists, auto-scroll lyrics & chords, PDF score annotations, Bluetooth page-turner support, sound engineer stage plots, and gig payout splits. Built to work 100% offline.
+      </p>
+
+      <!-- STORE & WEB CTA BUTTONS -->
+      <div id="download" class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="https://vercel.app" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 px-6 py-3.5 text-sm font-black text-zinc-950 shadow-lg transition active:scale-[0.99]">
+          <span data-i18n="ctaWeb">Launch Web App</span>
+          <span>→</span>
+        </a>
+
+        <a href="#store-links" class="inline-flex items-center gap-2.5 rounded-2xl border border-zinc-700 bg-zinc-900 hover:border-zinc-500 px-5 py-3.5 text-left transition">
+          <span class="text-xl"></span>
+          <div>
+            <div class="text-[10px] font-semibold text-zinc-400 leading-none" data-i18n="storeIosSub">Coming to</div>
+            <div class="text-xs font-black text-white mt-0.5">App Store</div>
+          </div>
+        </a>
+
+        <a href="#store-links" class="inline-flex items-center gap-2.5 rounded-2xl border border-zinc-700 bg-zinc-900 hover:border-zinc-500 px-5 py-3.5 text-left transition">
+          <span class="text-lg text-emerald-400">▶</span>
+          <div>
+            <div class="text-[10px] font-semibold text-zinc-400 leading-none" data-i18n="storeAndroidSub">Coming to</div>
+            <div class="text-xs font-black text-white mt-0.5">Google Play</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- TRUST PILLS -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-bold text-zinc-400">
+        <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> <span data-i18n="trust1">100% Offline-First</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> <span data-i18n="trust2">P2P Live Band Sync</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> <span data-i18n="trust3">Bluetooth Pedal Ready</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> <span data-i18n="trust4">Zero Cloud Lock-In</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE APP SHOWCASE -->
+  <section id="showcase" class="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-[11px] font-black uppercase tracking-widest text-amber-300" data-i18n="previewLabel">INTERACTIVE APP SHOWCASE</p>
+      <h2 class="mt-2 text-2xl sm:text-4xl font-black text-white" data-i18n="previewTitle">Designed for dark stages and fast soundchecks.</h2>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-400" data-i18n="previewSub">Switch between modules to preview how LiveCue PRO works on tablets, laptops, and phones.</p>
+    </div>
+
+    <!-- SCREEN TABS -->
+    <div class="flex flex-wrap justify-center gap-2 mb-6" id="screenTabs">
+      <button type="button" data-screen="0" class="screen-tab rounded-xl px-4 py-2 text-xs font-black bg-emerald-500 text-zinc-950 transition" data-i18n="tab0">1. Setlist & Live Lyrics</button>
+      <button type="button" data-screen="1" class="screen-tab rounded-xl px-4 py-2 text-xs font-black bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white transition" data-i18n="tab1">2. PDF Scores & Pen</button>
+      <button type="button" data-screen="2" class="screen-tab rounded-xl px-4 py-2 text-xs font-black bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white transition" data-i18n="tab2">3. Stage Plot & Mixer</button>
+      <button type="button" data-screen="3" class="screen-tab rounded-xl px-4 py-2 text-xs font-black bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white transition" data-i18n="tab3">4. Live Band Sync</button>
+    </div>
+
+    <!-- DEVICE FRAME -->
+    <div class="mx-auto max-w-4xl rounded-3xl border border-zinc-800 bg-zinc-900/90 p-2 sm:p-4 glow-emerald">
+      <div class="flex items-center justify-between border-b border-zinc-800 px-3 py-2 mb-3">
+        <div class="flex items-center gap-1.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+        </div>
+        <span id="frameBarTitle" class="font-mono-code text-[11px] text-zinc-400">LiveCue PRO — Live Performance View</span>
+        <span class="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-black text-emerald-400">v2.3</span>
+      </div>
+
+      <!-- SCREEN CONTENT CONTAINER -->
+      <div id="screenDisplay" class="relative rounded-2xl border border-zinc-800 bg-zinc-950 p-5 sm:p-8 min-h-[290px] flex flex-col justify-between">
+        <!-- Populated dynamically by JS (shows real screenshot if placed in /screenshots/, otherwise rich UI preview) -->
+      </div>
+    </div>
+  </section>
+  <!-- BENTO GRID FEATURES -->
+  <section id="features" class="border-t border-zinc-900 bg-zinc-950/60 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-[11px] font-black uppercase tracking-widest text-emerald-400" data-i18n="bentoLabel">EVERYTHING IN ONE PLACE</p>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-black text-white" data-i18n="bentoTitle">Six pro tools built for working bands.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-emerald-500/40 p-6 transition">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-lg font-black mb-4">♪</div>
+          <h3 class="text-base font-black text-white" data-i18n="f1Title">Setlists & Live Lyrics</h3>
+          <p class="mt-2 text-xs text-zinc-400 leading-relaxed" data-i18n="f1Desc">Auto-import lyrics & chords, transpose keys by semitones (EN & IT), run per-song BPM visual click and smooth auto-scroll.</p>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-sky-400/40 p-6 transition">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-400/10 border border-sky-400/25 text-sky-400 text-lg font-black mb-4">📄</div>
+          <h3 class="text-base font-black text-white" data-i18n="f2Title">PDF Scores & Freehand Pen</h3>
+          <p class="mt-2 text-xs text-zinc-400 leading-relaxed" data-i18n="f2Desc">Load multi-page PDFs or sheet photos in instant scroll mode, or mark fingerings and dynamics directly with pen & eraser.</p>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-amber-300/40 p-6 transition">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-300/10 border border-amber-300/25 text-amber-300 text-lg font-black mb-4">📡</div>
+          <h3 class="text-base font-black text-white" data-i18n="f3Title">P2P Live Band Sync</h3>
+          <p class="mt-2 text-xs text-zinc-400 leading-relaxed" data-i18n="f3Desc">Link every tablet on stage with a 4-character room code. Song changes and flashing Live Cue alerts sync in real time.</p>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-emerald-500/40 p-6 transition">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-lg font-black mb-4">🎛️</div>
+          <h3 class="text-base font-black text-white" data-i18n="f4Title">Stage Plot & Input List</h3>
+          <p class="mt-2 text-xs text-zinc-400 leading-relaxed" data-i18n="f4Desc">Visual drag & drop stage layout, mixer channel patch list, Aux monitor sends, and clean A4 PDF rider export for sound engineers.</p>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-violet-400/40 p-6 transition">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-400/10 border border-violet-400/25 text-violet-400 text-lg font-black mb-4">🛠️</div>
+          <h3 class="text-base font-black text-white" data-i18n="f5Title">Stage Utility Suite</h3>
+          <p class="mt-2 text-xs text-zinc-400 leading-relaxed" data-i18n="f5Desc">Precision Tap-Tempo metronome, chromatic mic tuner, giant venue curfew countdown clock, and live dB sound level meter.</p>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 hover:border-amber-300/40 p-6 transition">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-300/10 border border-amber-300/25 text-amber-300 text-lg font-black mb-4">💰</div>
+          <h3 class="text-base font-black text-white" data-i18n="f6Title">GigSplit & Gear Vault</h3>
+          <p class="mt-2 text-xs text-zinc-400 leading-relaxed" data-i18n="f6Desc">Split gig fees fairly after expenses & band fund, and store instrument serial numbers, photos, and theft insurance reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILT FOR THE STAGE -->
+  <section id="stage" class="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+    <div class="rounded-3xl border border-emerald-500/25 bg-gradient-to-br from-emerald-950/30 via-zinc-900 to-zinc-950 p-6 sm:p-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <p class="text-[11px] font-black uppercase tracking-widest text-emerald-400" data-i18n="stageBadge">ENGINEERED FOR REAL GIGS</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-black text-white leading-tight" data-i18n="stageTitle">No Wi-Fi in the basement venue? Zero problem.</h2>
+          <p class="mt-3 text-xs sm:text-sm text-zinc-300 leading-relaxed" data-i18n="stageDesc">
+            Unlike cloud-only apps that freeze when venue signal drops, LiveCue PRO stores every song, PDF chart, stage plot, and payout log locally on your device. Need stage sync? Connect via any phone hotspot or venue Wi-Fi in seconds.
+          </p>
+
+          <div class="mt-6 grid grid-cols-2 gap-3 text-xs">
+            <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 p-3">
+              <div class="font-black text-amber-300" data-i18n="stat1Title">Bluetooth Pedals</div>
+              <div class="text-zinc-400 mt-0.5" data-i18n="stat1Sub">AirTurn, PageFlip, iRig & keyboard arrows</div>
+            </div>
+            <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 p-3">
+              <div class="font-black text-emerald-400" data-i18n="stat2Title">1-Click JSON Backup</div>
+              <div class="text-zinc-400 mt-0.5" data-i18n="stat2Sub">Transfer full band data across devices</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="store-links" class="rounded-2xl border border-zinc-800 bg-zinc-950/90 p-6 sm:p-8 text-center space-y-4">
+          <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-400 text-2xl font-black">
+            ♪
+          </div>
+          <h3 class="text-xl font-black text-white" data-i18n="bottomCtaTitle">Take the stage with LiveCue PRO</h3>
+          <p class="text-xs text-zinc-400 max-w-md mx-auto" data-i18n="bottomCtaSub">
+            Start using the full Web App right now on iPad, Android, Mac, or Windows — or grab the native mobile release.
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a href="https://vercel.app" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-5 py-3 text-xs font-black text-zinc-950 transition">
+              <span data-i18n="ctaWeb2">Open LiveCue PRO Web</span> <span>→</span>
+            </a>
+            <span class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-xs font-bold text-zinc-300">
+               App Store <span class="text-[10px] text-amber-300 font-black uppercase">(Soon)</span>
+            </span>
+            <span class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-xs font-bold text-zinc-300">
+              ▶ Google Play <span class="text-[10px] text-amber-300 font-black uppercase">(Soon)</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-900 py-8 text-center text-xs text-zinc-500">
+    <div class="mx-auto max-w-6xl px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="font-black text-zinc-300">LiveCue <span class="text-emerald-400">PRO</span> • v2.3</div>
+      <div data-i18n="footerTag">Built for musicians, live bands, and sound engineers.</div>
+      <div>© 2026 LiveCue PRO</div>
+    </div>
+  </footer>
+  <script>
+    const DICT = {
+      en: {
+        navScreens: "App Preview",
+        navFeatures: "Features",
+        navStage: "Stage Ready",
+        navDownload: "Download",
+        navCta: "Get the App",
+        heroBadge: "RELEASE 2.3 • iOS, ANDROID & WEB",
+        heroTitle1: "Run Your Entire Live Show",
+        heroTitle2: "From One Stage-Ready App.",
+        heroSub: "Synced setlists, auto-scroll lyrics & chords, PDF score annotations, Bluetooth page-turner support, sound engineer stage plots, and gig payout splits. Built to work 100% offline.",
+        ctaWeb: "Launch Web App",
+        storeIosSub: "Coming to",
+        storeAndroidSub: "Coming to",
+        trust1: "100% Offline-First",
+        trust2: "P2P Live Band Sync",
+        trust3: "Bluetooth Pedal Ready",
+        trust4: "Zero Cloud Lock-In",
+        previewLabel: "INTERACTIVE APP SHOWCASE",
+        previewTitle: "Designed for dark stages and fast soundchecks.",
+        previewSub: "Switch between modules to preview how LiveCue PRO works on tablets, laptops, and phones.",
+        tab0: "1. Setlist & Live Lyrics",
+        tab1: "2. PDF Scores & Pen",
+        tab2: "3. Stage Plot & Mixer",
+        tab3: "4. Live Band Sync",
+        bentoLabel: "EVERYTHING IN ONE PLACE",
+        bentoTitle: "Six pro tools built for working bands.",
+        f1Title: "Setlists & Live Lyrics",
+        f1Desc: "Auto-import lyrics & chords, transpose keys by semitones (EN & IT), run per-song BPM visual click and smooth auto-scroll.",
+        f2Title: "PDF Scores & Freehand Pen",
+        f2Desc: "Load multi-page PDFs or sheet photos in instant scroll mode, or mark fingerings and dynamics directly with pen & eraser.",
+        f3Title: "P2P Live Band Sync",
+        f3Desc: "Link every tablet on stage with a 4-character room code. Song changes and flashing Live Cue alerts sync in real time.",
+        f4Title: "Stage Plot & Input List",
+        f4Desc: "Visual drag & drop stage layout, mixer channel patch list, Aux monitor sends, and clean A4 PDF rider export for sound engineers.",
+        f5Title: "Stage Utility Suite",
+        f5Desc: "Precision Tap-Tempo metronome, chromatic mic tuner, giant venue curfew countdown clock, and live dB sound level meter.",
+        f6Title: "GigSplit & Gear Vault",
+        f6Desc: "Split gig fees fairly after expenses & band fund, and store instrument serial numbers, photos, and theft insurance reports.",
+        stageBadge: "ENGINEERED FOR REAL GIGS",
+        stageTitle: "No Wi-Fi in the basement venue? Zero problem.",
+        stageDesc: "Unlike cloud-only apps that freeze when venue signal drops, LiveCue PRO stores every song, PDF chart, stage plot, and payout log locally on your device. Need stage sync? Connect via any phone hotspot or venue Wi-Fi in seconds.",
+        stat1Title: "Bluetooth Pedals",
+        stat1Sub: "AirTurn, PageFlip, iRig & keyboard arrows",
+        stat2Title: "1-Click JSON Backup",
+        stat2Sub: "Transfer full band data across devices",
+        bottomCtaTitle: "Take the stage with LiveCue PRO",
+        bottomCtaSub: "Start using the full Web App right now on iPad, Android, Mac, or Windows — or grab the native mobile release.",
+        ctaWeb2: "Open LiveCue PRO Web",
+        footerTag: "Built for musicians, live bands, and sound engineers."
+      },
+      it: {
+        navScreens: "Anteprima App",
+        navFeatures: "Funzioni",
+        navStage: "Per il Palco",
+        navDownload: "Scarica",
+        navCta: "Scarica l'App",
+        heroBadge: "RELEASE 2.3 • iOS, ANDROID & WEB",
+        heroTitle1: "Gestisci l'Intero Concerto",
+        heroTitle2: "Da un'Unica App da Palco.",
+        heroSub: "Scalette sincronizzate, testi e accordi a scorrimento, spartiti PDF annotabili, supporto pedale Bluetooth, scheda tecnica fonico e divisione cachet. Funziona 100% offline.",
+        ctaWeb: "Apri Web App",
+        storeIosSub: "In arrivo su",
+        storeAndroidSub: "In arrivo su",
+        trust1: "100% Offline-First",
+        trust2: "Sync Live Band P2P",
+        trust3: "Compatibile Pedali Bluetooth",
+        trust4: "Nessun Vincolo Cloud",
+        previewLabel: "VETRINA INTERATTIVA APP",
+        previewTitle: "Progettata per palchi bui e soundcheck veloci.",
+        previewSub: "Seleziona i moduli per scoprire come funziona LiveCue PRO su tablet, PC e smartphone.",
+        tab0: "1. Setlist & Testi Live",
+        tab1: "2. Spartiti PDF & Penna",
+        tab2: "3. Pianta Palco & Mixer",
+        tab3: "4. Sync Live Band",
+        bentoLabel: "TUTTO IN UN UNICO POSTO",
+        bentoTitle: "Sei strumenti professionali per band che suonano dal vivo.",
+        f1Title: "Setlist & Testi Live",
+        f1Desc: "Importa testi e accordi, trasponi tonalità al volo (EN & IT), attiva click visivo BPM per brano e auto-scroll fluido.",
+        f2Title: "Spartiti PDF & Penna",
+        f2Desc: "Carica PDF multipagina o foto in scorrimento immediato, oppure segna diteggiature e dinamiche con penna e gomma.",
+        f3Title: "Sync Live Band P2P",
+        f3Desc: "Collega tutti i tablet sul palco con un codice a 4 caratteri. Cambio brano e avvisi lampeggianti Cue Live in tempo reale.",
+        f4Title: "Stage Plot & Input List",
+        f4Desc: "Pianta palco drag & drop, lista canali mixer, mandate monitor Aux e PDF A4 pronto per il fonico.",
+        f5Title: "Utility da Palco",
+        f5Desc: "Metronomo Tap Tempo ad alta precisione, accordatore cromatico, orologio coprifuoco gigante e fonometro dB.",
+        f6Title: "GigSplit & Gear Vault",
+        f6Desc: "Divisione cachet netti e cassa band, più inventario strumenti con numeri di serie, foto e report furto.",
+        stageBadge: "PENSATA PER IL VERO LIVE",
+        stageTitle: "Nessun Wi-Fi nei locali sotterranei? Zero problemi.",
+        stageDesc: "A differenza delle app solo-cloud che si bloccano senza rete, LiveCue PRO salva brani, PDF, piante palco e conti direttamente sul dispositivo. Per sincronizzare la band basta un semplice hotspot.",
+        stat1Title: "Pedali Bluetooth",
+        stat1Sub: "AirTurn, PageFlip, iRig e frecce tastiera",
+        stat2Title: "Backup JSON 1-Click",
+        stat2Sub: "Trasferisci tutti i dati tra dispositivi",
+        bottomCtaTitle: "Sali sul palco con LiveCue PRO",
+        bottomCtaSub: "Usa subito la Web App completa su iPad, Android, Mac o Windows — oppure scarica la versione nativa per store.",
+        ctaWeb2: "Apri LiveCue PRO Web",
+        footerTag: "Progettata per musicisti, band live e fonici."
+      }
+    };
+    const SCREENS = [
+      {
+        img: "screenshots/live-view.png",
+        bar: "LiveCue PRO — Setlist & Live Lyrics View",
+        badge: "78 BPM • KEY +2 • BLUETOOTH PEDAL READY",
+        lines: [
+          "[C] Quando sei [Am] qui con me",
+          "[Dm7] Questa stanza non ha più [G7] pareti",
+          "Ma [C] alberi, [Am] alberi infiniti..."
+        ],
+        cueEn: "⚡ LIVE CUE ALERT: Chorus x2 • Hard Ending",
+        cueIt: "⚡ AVVISO CUE LIVE: Ritornello x2 • Finale Secco"
+      },
+      {
+        img: "screenshots/pdf-score.png",
+        bar: "LiveCue PRO — PDF Score Viewer & Freehand Pen",
+        badge: "SCROLL PDF ACTIVE • PEN & ERASER",
+        lines: [
+          "♩ = 120  |  4/4  |  Intro 8 bars (Piano + Bass)",
+          "→ Bridge: crescendo to ff before Guitar Solo",
+          "→ Coda: ritardando last 2 bars"
+        ],
+        cueEn: "🖊️ Instant scroll mode on open • Touch any color to annotate",
+        cueIt: "🖊️ Scorrimento immediato all'apertura • Tocca un colore per annotare"
+      },
+      {
+        img: "screenshots/stage-plot.png",
+        bar: "LiveCue PRO — Stage Plot & 16ch Input List",
+        badge: "A4 TECH RIDER PDF • 4 AUX MONITORS",
+        lines: [
+          "CH 01: Kick (Beta 52)   |   CH 02: Snare (SM57)",
+          "CH 05: Bass DI (48V)     |   CH 06: Keys Stereo L/R",
+          "CH 09: Lead Vocal (SM58) • Monitor Aux 1"
+        ],
+        cueEn: "🎛️ Drag & drop stage icons + hybrid touch/desktop rename keyboard",
+        cueIt: "🎛️ Icone palco drag & drop + tastiera rinomina ibrida touch/PC"
+      },
+      {
+        img: "screenshots/band-sync.png",
+        bar: "LiveCue PRO — P2P Live Band Sync",
+        badge: "ROOM CODE: K9X4 • LEADER • 4 CONNECTED",
+        lines: [
+          "✓ Drums (iPad Pro) — Locked to Active Song",
+          "✓ Guitar (Surface) — Locked to Active Song",
+          "✓ Vocals (iPhone) — Locked to Active Song"
+        ],
+        cueEn: "📡 Zero cables • Automatic song switch & flashing stage cues",
+        cueIt: "📡 Zero cavi • Cambio brano automatico e avvisi lampo sul palco"
+      }
+    ];
+
+    let currentLang = "en";
+    let currentScreen = 0;
+
+    function renderScreen() {
+      const s = SCREENS[currentScreen];
+      document.getElementById("frameBarTitle").textContent = s.bar;
+      const container = document.getElementById("screenDisplay");
+      const cueText = currentLang === "en" ? s.cueEn : s.cueIt;
+
+      container.innerHTML = `
+        <img src="${s.img}" alt="${s.bar}" onerror="this.style.display='none'; document.getElementById('fallbackMock').style.display='flex';" class="w-full max-h-[420px] object-contain rounded-xl border border-zinc-800 mx-auto" />
+        <div id="fallbackMock" style="display:none;" class="flex-col justify-between h-full space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+            <span class="font-mono-code text-xs font-bold text-emerald-400">${s.badge}</span>
+            <span class="rounded-full bg-zinc-900 border border-zinc-700 px-2.5 py-0.5 text-[10px] text-zinc-400">
+              ${currentLang === "en" ? "Tip: drop real PNGs in /screenshots/" : "Tip: metti i PNG reali in /screenshots/"}
+            </span>
+          </div>
+          <div class="space-y-2.5 font-mono-code text-sm sm:text-base text-zinc-100 py-2">
+            ${s.lines.map(l => `<div class="rounded-lg bg-zinc-900/90 border border-zinc-800/80 px-3.5 py-2">${l}</div>`).join("")}
+          </div>
+          <div class="rounded-xl border border-amber-300/30 bg-amber-300/10 px-4 py-2.5 text-xs font-black text-amber-300">
+            ${cueText}
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll(".screen-tab").forEach((btn, idx) => {
+        if (idx === currentScreen) {
+          btn.className = "screen-tab rounded-xl px-4 py-2 text-xs font-black bg-emerald-500 text-zinc-950 transition";
+        } else {
+          btn.className = "screen-tab rounded-xl px-4 py-2 text-xs font-black bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white transition";
+        }
+      });
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("langLabel").textContent = lang.toUpperCase();
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (DICT[lang][key]) el.textContent = DICT[lang][key];
+      });
+      renderScreen();
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      applyLang(currentLang === "en" ? "it" : "en");
+    });
+
+    document.querySelectorAll(".screen-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentScreen = Number(btn.getAttribute("data-screen"));
+        renderScreen();
+      });
+    });
+
+    renderScreen();
+  </script>
+</body>
+</html>
