@@ -214,12 +214,15 @@
       <p class="section-sub" data-i18n="previewSub">Switch between modules to preview how LiveCue PRO works on tablets and phones.</p>
     </div>
 
-    <div class="tabs">
+       <div class="tabs">
       <button type="button" data-screen="0" class="tab-btn active" data-i18n="tab0">1. Setlist & Live Lyrics</button>
       <button type="button" data-screen="1" class="tab-btn" data-i18n="tab1">2. PDF Scores & Pen</button>
-      <button type="button" data-screen="2" class="tab-btn" data-i18n="tab2">3. Stage Plot & Mixer</button>
-      <button type="button" data-screen="3" class="tab-btn" data-i18n="tab3">4. Live Band Sync</button>
+      <button type="button" data-screen="2" class="tab-btn" data-i18n="tab2">3. Stage Plot</button>
+      <button type="button" data-screen="3" class="tab-btn" data-i18n="tab3">4. Channel & Input List</button>
+      <button type="button" data-screen="4" class="tab-btn" data-i18n="tab4">5. Live Band Sync</button>
+      <button type="button" data-screen="5" class="tab-btn" data-i18n="tab5">6. Stage Utilities</button>
     </div>
+
 
     <div class="device-frame">
       <div class="frame-bar">
@@ -347,7 +350,7 @@
         storeIosSub: "Coming to", storeAndroidSub: "Coming to",
         trust1: "100% Offline-First", trust2: "P2P Live Band Sync", trust3: "Bluetooth Pedal Ready", trust4: "Zero Cloud Lock-In",
         previewLabel: "INTERACTIVE APP SHOWCASE", previewTitle: "Designed for dark stages and fast soundchecks.", previewSub: "Switch between modules to preview how LiveCue PRO works on tablets and phones.",
-        tab0: "1. Setlist & Live Lyrics", tab1: "2. PDF Scores & Pen", tab2: "3. Stage Plot & Mixer", tab3: "4. Live Band Sync",
+        tab0: "1. Setlist & Live Lyrics", tab1: "2. PDF Scores & Pen", tab2: "3. Stage Plot", tab3: "4. Channel & Input List", tab4: "5. Live Band Sync", tab5: "6. Stage Utilities",
         bentoLabel: "EVERYTHING IN ONE PLACE", bentoTitle: "Six pro tools built for working bands.",
         f1Title: "Setlists & Live Lyrics", f1Desc: "Auto-import lyrics & chords, transpose keys by semitones (EN & IT), run per-song BPM visual click and smooth auto-scroll.",
         f2Title: "PDF Scores & Freehand Pen", f2Desc: "Load multi-page PDFs or sheet photos in instant scroll mode, or mark fingerings and dynamics directly with pen & eraser.",
@@ -368,7 +371,7 @@
         storeIosSub: "In arrivo su", storeAndroidSub: "In arrivo su",
         trust1: "100% Offline-First", trust2: "Sync Live Band P2P", trust3: "Compatibile Pedali Bluetooth", trust4: "Nessun Vincolo Cloud",
         previewLabel: "VETRINA INTERATTIVA APP", previewTitle: "Progettata per palchi bui e soundcheck veloci.", previewSub: "Seleziona i moduli per scoprire come funziona LiveCue PRO su tablet e smartphone.",
-        tab0: "1. Setlist & Testi Live", tab1: "2. Spartiti PDF & Penna", tab2: "3. Pianta Palco & Mixer", tab3: "4. Sync Live Band",
+        tab0: "1. Setlist & Testi Live", tab1: "2. Spartiti PDF & Penna", tab2: "3. Pianta Palco", tab3: "4. Lista Canali Mixer", tab4: "5. Sync Live Band", tab5: "6. Utility da Palco",
         bentoLabel: "TUTTO IN UN UNICO POSTO", bentoTitle: "Sei strumenti professionali per band che suonano dal vivo.",
         f1Title: "Setlist & Testi Live", f1Desc: "Importa testi e accordi, trasponi tonalità al volo (EN & IT), attiva click visivo BPM per brano e auto-scroll fluido.",
         f2Title: "Spartiti PDF & Penna", f2Desc: "Carica PDF multipagina o foto in scorrimento immediato, oppure segna diteggiature e dinamiche con penna e gomma.",
@@ -388,11 +391,7 @@
         img: "screenshots/live-view.png",
         bar: "LiveCue PRO — Setlist & Live Lyrics View",
         badge: "78 BPM • KEY +2 • BLUETOOTH PEDAL READY",
-        lines: [
-          "[C] Quando sei [Am] qui con me",
-          "[Dm7] Questa stanza non ha più [G7] pareti",
-          "Ma [C] alberi, [Am] alberi infiniti..."
-        ],
+        lines: ["[C] Quando sei [Am] qui con me", "[Dm7] Questa stanza non ha più [G7] pareti", "Ma [C] alberi, [Am] alberi infiniti..."],
         cueEn: "⚡ LIVE CUE ALERT: Chorus x2 • Hard Ending",
         cueIt: "⚡ AVVISO CUE LIVE: Ritornello x2 • Finale Secco"
       },
@@ -400,39 +399,44 @@
         img: "screenshots/pdf-score.png",
         bar: "LiveCue PRO — PDF Score Viewer & Freehand Pen",
         badge: "SCROLL PDF ACTIVE • PEN & ERASER",
-        lines: [
-          "♩ = 120  |  4/4  |  Intro 8 bars (Piano + Bass)",
-          "→ Bridge: crescendo to ff before Guitar Solo",
-          "→ Coda: ritardando last 2 bars"
-        ],
+        lines: ["♩ = 120  |  4/4  |  Intro 8 bars (Piano + Bass)", "→ Bridge: crescendo to ff before Guitar Solo", "→ Coda: ritardando last 2 bars"],
         cueEn: "🖊️ Instant scroll mode on open • Touch any color to annotate",
         cueIt: "🖊️ Scorrimento immediato all'apertura • Tocca un colore per annotare"
       },
       {
         img: "screenshots/stage-plot.png",
-        bar: "LiveCue PRO — Stage Plot & 16ch Input List",
-        badge: "A4 TECH RIDER PDF • 4 AUX MONITORS",
-        lines: [
-          "CH 01: Kick (Beta 52)   |   CH 02: Snare (SM57)",
-          "CH 05: Bass DI (48V)     |   CH 06: Keys Stereo L/R",
-          "CH 09: Lead Vocal (SM58) • Monitor Aux 1"
-        ],
-        cueEn: "🎛️ Drag & drop stage icons + hybrid touch/desktop rename keyboard",
-        cueIt: "🎛️ Icone palco drag & drop + tastiera rinomina ibrida touch/PC"
+        bar: "LiveCue PRO — Visual Stage Plot",
+        badge: "DRAG & DROP STAGE LAYOUT • A4 PDF EXPORT",
+        lines: ["Drums (Center Rear)  |  Bass Amp (Stage Left)", "Keys Rig (Stage Right)  |  Lead Vocal (Front Center)"],
+        cueEn: "🎛️ Visual drag & drop stage layout for sound engineers",
+        cueIt: "🎛️ Pianta palco visiva drag & drop per i fonici"
+      },
+      {
+        img: "screenshots/stage-plot-2.png",
+        bar: "LiveCue PRO — Mixer Channel & Aux Input List",
+        badge: "16CH INPUT LIST • 4 AUX MONITORS • 48V",
+        lines: ["CH 01: Kick (Beta 52)   |   CH 02: Snare (SM57)", "CH 05: Bass DI (48V)     |   CH 06: Keys Stereo L/R", "CH 09: Lead Vocal (SM58) • Monitor Aux 1"],
+        cueEn: "📋 Complete mixer patch list & monitor sends included in PDF rider",
+        cueIt: "📋 Lista canali mixer e mandate monitor incluse nel rider PDF"
       },
       {
         img: "screenshots/band-sync.png",
         bar: "LiveCue PRO — P2P Live Band Sync",
         badge: "ROOM CODE: K9X4 • LEADER • 4 CONNECTED",
-        lines: [
-          "✓ Drums (iPad Pro) — Locked to Active Song",
-          "✓ Guitar (Android Tab) — Locked to Active Song",
-          "✓ Vocals (iPhone) — Locked to Active Song"
-        ],
+        lines: ["✓ Drums (iPad Pro) — Locked to Active Song", "✓ Guitar (Android Tab) — Locked to Active Song", "✓ Vocals (iPhone) — Locked to Active Song"],
         cueEn: "📡 Zero cables • Automatic song switch & flashing stage cues",
         cueIt: "📡 Zero cavi • Cambio brano automatico e avvisi lampo sul palco"
+      },
+      {
+        img: "screenshots/uility.png",
+        bar: "LiveCue PRO — Stage Utility Suite",
+        badge: "TAP TEMPO • CHROMATIC TUNER • CURFEW • dB METER",
+        lines: ["Metronome: 124 BPM (4/4)  |  Tuner: A = 440 Hz", "Venue Curfew Countdown: 00:42:15 remaining"],
+        cueEn: "🛠️ All essential stage tools in one screen — 100% offline",
+        cueIt: "🛠️ Tutti gli strumenti essenziali da palco in un'unica schermata"
       }
     ];
+
 
     let currentLang = "en";
     let currentScreen = 0;
