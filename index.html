@@ -30,9 +30,9 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; color: #fff; }
     .brand-icon {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #34d399; display: flex; align-items: center; justify-content: center; font-size: 18px;
+      width: 38px; height: 38px; border-radius: 10px; overflow: hidden;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .brand span { color: #34d399; }
     .nav-links { display: flex; gap: 24px; font-size: 13px; font-weight: 700; color: #a1a1aa; }
@@ -48,9 +48,9 @@
       border-radius: 10px; font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-nav-cta:hover { background: #34d399; }
+
     .hero {
-      background-image: radial-gradient(rgba(52, 211, 153, 0.15) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14) 0%, rgba(9, 9, 11, 0) 65%);
       border-bottom: 1px solid #18181b;
       padding: 76px 20px 88px;
       text-align: center;
@@ -65,21 +65,16 @@
     h1 { font-size: clamp(32px, 5.5vw, 62px); font-weight: 900; line-height: 1.08; letter-spacing: -0.025em; color: #ffffff; }
     h1 .accent { color: #34d399; display: block; }
     .hero-sub { max-width: 660px; margin: 20px auto 0; color: #a1a1aa; font-size: 16px; }
-    .cta-row { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn-primary {
-      background: #10b981; color: #09090b; padding: 14px 26px; border-radius: 14px;
-      font-size: 14px; font-weight: 900; display: inline-flex; align-items: center; gap: 8px;
-      box-shadow: 0 12px 32px -10px rgba(16, 185, 129, 0.65);
-    }
-    .btn-primary:hover { background: #34d399; }
+    .cta-row { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
     .btn-store {
-      background: #18181b; border: 1px solid #3f3f46; padding: 10px 20px; border-radius: 14px;
-      display: inline-flex; align-items: center; gap: 11px; text-align: left;
+      background: #131b18; border: 1px solid rgba(52, 211, 153, 0.5); padding: 12px 22px; border-radius: 14px;
+      display: inline-flex; align-items: center; gap: 12px; text-align: left;
+      box-shadow: 0 10px 28px -12px rgba(16, 185, 129, 0.45);
     }
-    .btn-store:hover { border-color: #71717a; }
-    .store-icon { font-size: 20px; color: #34d399; }
+    .btn-store:hover { border-color: #34d399; background: #17231f; }
+    .store-icon { display: flex; align-items: center; justify-content: center; color: #34d399; }
     .store-sub { font-size: 10px; color: #a1a1aa; display: block; line-height: 1.1; }
-    .store-name { font-size: 13px; font-weight: 900; color: #ffffff; display: block; }
+    .store-name { font-size: 14px; font-weight: 900; color: #ffffff; display: block; }
     .trust-row { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; font-size: 12px; font-weight: 700; color: #a1a1aa; }
     .trust-row span b { color: #34d399; margin-right: 4px; }
 
@@ -124,7 +119,7 @@
     .cta-card h3 { font-size: 20px; font-weight: 900; margin: 12px 0 8px; }
     .cta-card p { font-size: 12px; color: #a1a1aa; margin-bottom: 20px; }
     .cta-card-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .pill-soon { background: #18181b; border: 1px solid #3f3f46; padding: 12px 16px; border-radius: 12px; font-size: 12px; font-weight: 700; color: #d4d4d8; }
+    .pill-soon { background: #18181b; border: 1px solid #3f3f46; padding: 12px 16px; border-radius: 12px; font-size: 12px; font-weight: 700; color: #d4d4d8; display: inline-flex; align-items: center; gap: 8px; }
     .pill-soon b { color: #fcd34d; font-size: 10px; }
 
     footer { border-top: 1px solid #18181b; padding: 28px 20px; font-size: 12px; color: #71717a; }
@@ -137,7 +132,14 @@
   <header class="navbar">
     <div class="nav-inner">
       <a href="#" class="brand">
-        <div class="brand-icon">♪</div>
+        <div class="brand-icon">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
+            <rect width="64" height="64" rx="14" fill="#064e3b"/>
+            <path d="M22 44V20l22-5v24" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="44" r="5.5" fill="#34d399"/>
+            <circle cx="40" cy="39" r="5.5" fill="#fcd34d"/>
+          </svg>
+        </div>
         <div>LiveCue <span>PRO</span></div>
       </a>
 
@@ -163,7 +165,7 @@
     <div class="hero-inner">
       <div class="badge">
         <span>✨</span>
-        <span data-i18n="heroBadge">RELEASE 2.3 • iOS, ANDROID & WEB</span>
+        <span data-i18n="heroBadge">RELEASE 2.3 • iOS & ANDROID</span>
       </div>
 
       <h1>
@@ -175,24 +177,31 @@
         Synced setlists, auto-scroll lyrics & chords, PDF score annotations, Bluetooth page-turner support, sound engineer stage plots, and gig payout splits. Built to work 100% offline.
       </p>
 
-           <div id="download" class="cta-row">
-        <a href="#store-links" class="btn-store" style="border-color: rgba(52, 211, 153, 0.5); background: #131b18;">
-          <span class="store-icon"></span>
+      <div id="download" class="cta-row">
+        <a href="#store-links" class="btn-store">
+          <span class="store-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+            </svg>
+          </span>
           <div>
             <span class="store-sub" data-i18n="storeIosSub">Coming to</span>
             <span class="store-name">App Store</span>
           </div>
         </a>
 
-        <a href="#store-links" class="btn-store" style="border-color: rgba(52, 211, 153, 0.5); background: #131b18;">
-          <span class="store-icon">▶</span>
+        <a href="#store-links" class="btn-store">
+          <span class="store-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
+            </svg>
+          </span>
           <div>
             <span class="store-sub" data-i18n="storeAndroidSub">Coming to</span>
             <span class="store-name">Google Play</span>
           </div>
         </a>
       </div>
-
 
       <div class="trust-row">
         <span><b>✓</b><span data-i18n="trust1">100% Offline-First</span></span>
@@ -202,12 +211,11 @@
       </div>
     </div>
   </section>
-
   <section id="showcase" class="section">
     <div class="section-head">
       <div class="eyebrow" data-i18n="previewLabel">INTERACTIVE APP SHOWCASE</div>
       <h2 data-i18n="previewTitle">Designed for dark stages and fast soundchecks.</h2>
-      <p class="section-sub" data-i18n="previewSub">Switch between modules to preview how LiveCue PRO works on tablets, laptops, and phones.</p>
+      <p class="section-sub" data-i18n="previewSub">Switch between modules to preview how LiveCue PRO works on tablets and phones.</p>
     </div>
 
     <div class="tabs">
@@ -277,7 +285,6 @@
       </div>
     </section>
   </div>
-
   <section id="stage" class="section">
     <div class="stage-box">
       <div>
@@ -300,18 +307,34 @@
       </div>
 
       <div id="store-links" class="cta-card">
-        <div class="brand-icon" style="margin: 0 auto;">♪</div>
+        <div class="brand-icon" style="margin: 0 auto;">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
+            <rect width="64" height="64" rx="14" fill="#064e3b"/>
+            <path d="M22 44V20l22-5v24" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="44" r="5.5" fill="#34d399"/>
+            <circle cx="40" cy="39" r="5.5" fill="#fcd34d"/>
+          </svg>
+        </div>
         <h3 data-i18n="bottomCtaTitle">Take the stage with LiveCue PRO</h3>
         <p data-i18n="bottomCtaSub">
-          Built natively for iPad, iPhone, and Android tablets & phones. Ready for App Store and Google Play release.
+          Built natively for iPad, iPhone, and Android tablets & phones. Launching soon on App Store and Google Play.
         </p>
 
         <div class="cta-card-btns">
-          <span class="pill-soon"> App Store <b>(SOON)</b></span>
-          <span class="pill-soon">▶ Google Play <b>(SOON)</b></span>
+          <span class="pill-soon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#34d399;">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+            </svg>
+            App Store <b>(SOON)</b>
+          </span>
+          <span class="pill-soon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="color:#34d399;">
+              <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
+            </svg>
+            Google Play <b>(SOON)</b>
+          </span>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -327,11 +350,11 @@
     const DICT = {
       en: {
         navScreens: "App Preview", navFeatures: "Features", navStage: "Stage Ready", navDownload: "Download", navCta: "Get the App",
-        heroBadge: "RELEASE 2.3 • iOS, ANDROID & WEB", heroTitle1: "Run Your Entire Live Show", heroTitle2: "From One Stage-Ready App.",
+        heroBadge: "RELEASE 2.3 • iOS & ANDROID", heroTitle1: "Run Your Entire Live Show", heroTitle2: "From One Stage-Ready App.",
         heroSub: "Synced setlists, auto-scroll lyrics & chords, PDF score annotations, Bluetooth page-turner support, sound engineer stage plots, and gig payout splits. Built to work 100% offline.",
-        ctaWeb: "Launch Web App", storeIosSub: "Coming to", storeAndroidSub: "Coming to",
+        storeIosSub: "Coming to", storeAndroidSub: "Coming to",
         trust1: "100% Offline-First", trust2: "P2P Live Band Sync", trust3: "Bluetooth Pedal Ready", trust4: "Zero Cloud Lock-In",
-        previewLabel: "INTERACTIVE APP SHOWCASE", previewTitle: "Designed for dark stages and fast soundchecks.", previewSub: "Switch between modules to preview how LiveCue PRO works on tablets, laptops, and phones.",
+        previewLabel: "INTERACTIVE APP SHOWCASE", previewTitle: "Designed for dark stages and fast soundchecks.", previewSub: "Switch between modules to preview how LiveCue PRO works on tablets and phones.",
         tab0: "1. Setlist & Live Lyrics", tab1: "2. PDF Scores & Pen", tab2: "3. Stage Plot & Mixer", tab3: "4. Live Band Sync",
         bentoLabel: "EVERYTHING IN ONE PLACE", bentoTitle: "Six pro tools built for working bands.",
         f1Title: "Setlists & Live Lyrics", f1Desc: "Auto-import lyrics & chords, transpose keys by semitones (EN & IT), run per-song BPM visual click and smooth auto-scroll.",
@@ -343,16 +366,16 @@
         stageBadge: "ENGINEERED FOR REAL GIGS", stageTitle: "No Wi-Fi in the basement venue? Zero problem.",
         stageDesc: "Unlike cloud-only apps that freeze when venue signal drops, LiveCue PRO stores every song, PDF chart, stage plot, and payout log locally on your device. Need stage sync? Connect via any phone hotspot or venue Wi-Fi in seconds.",
         stat1Title: "Bluetooth Pedals", stat1Sub: "AirTurn, PageFlip, iRig & keyboard arrows", stat2Title: "1-Click JSON Backup", stat2Sub: "Transfer full band data across devices",
-        bottomCtaTitle: "Take the stage with LiveCue PRO", bottomCtaSub: "Built natively for iPad, iPhone, and Android tablets & phones. Launching soon on App Store and Google Play."
-        ctaWeb2: "Open LiveCue PRO Web", footerTag: "Built for musicians, live bands, and sound engineers."
+        bottomCtaTitle: "Take the stage with LiveCue PRO", bottomCtaSub: "Built natively for iPad, iPhone, and Android tablets & phones. Launching soon on App Store and Google Play.",
+        footerTag: "Built for musicians, live bands, and sound engineers."
       },
       it: {
         navScreens: "Anteprima App", navFeatures: "Funzioni", navStage: "Per il Palco", navDownload: "Scarica", navCta: "Scarica l'App",
-        heroBadge: "RELEASE 2.3 • iOS, ANDROID & WEB", heroTitle1: "Gestisci l'Intero Concerto", heroTitle2: "Da un'Unica App da Palco.",
+        heroBadge: "RELEASE 2.3 • iOS & ANDROID", heroTitle1: "Gestisci l'Intero Concerto", heroTitle2: "Da un'Unica App da Palco.",
         heroSub: "Scalette sincronizzate, testi e accordi a scorrimento, spartiti PDF annotabili, supporto pedale Bluetooth, scheda tecnica fonico e divisione cachet. Funziona 100% offline.",
-        ctaWeb: "Apri Web App", storeIosSub: "In arrivo su", storeAndroidSub: "In arrivo su",
+        storeIosSub: "In arrivo su", storeAndroidSub: "In arrivo su",
         trust1: "100% Offline-First", trust2: "Sync Live Band P2P", trust3: "Compatibile Pedali Bluetooth", trust4: "Nessun Vincolo Cloud",
-        previewLabel: "VETRINA INTERATTIVA APP", previewTitle: "Progettata per palchi bui e soundcheck veloci.", previewSub: "Seleziona i moduli per scoprire come funziona LiveCue PRO su tablet, PC e smartphone.",
+        previewLabel: "VETRINA INTERATTIVA APP", previewTitle: "Progettata per palchi bui e soundcheck veloci.", previewSub: "Seleziona i moduli per scoprire come funziona LiveCue PRO su tablet e smartphone.",
         tab0: "1. Setlist & Testi Live", tab1: "2. Spartiti PDF & Penna", tab2: "3. Pianta Palco & Mixer", tab3: "4. Sync Live Band",
         bentoLabel: "TUTTO IN UN UNICO POSTO", bentoTitle: "Sei strumenti professionali per band che suonano dal vivo.",
         f1Title: "Setlist & Testi Live", f1Desc: "Importa testi e accordi, trasponi tonalità al volo (EN & IT), attiva click visivo BPM per brano e auto-scroll fluido.",
@@ -365,7 +388,7 @@
         stageDesc: "A differenza delle app solo-cloud che si bloccano senza rete, LiveCue PRO salva brani, PDF, piante palco e conti direttamente sul dispositivo. Per sincronizzare la band basta un semplice hotspot.",
         stat1Title: "Pedali Bluetooth", stat1Sub: "AirTurn, PageFlip, iRig e frecce tastiera", stat2Title: "Backup JSON 1-Click", stat2Sub: "Trasferisci tutti i dati tra dispositivi",
         bottomCtaTitle: "Sali sul palco con LiveCue PRO", bottomCtaSub: "Sviluppata nativamente per iPad, iPhone, tablet e smartphone Android. Presto disponibile su App Store e Google Play.",
-        ctaWeb2: "Apri LiveCue PRO Web", footerTag: "Progettata per musicisti, band live e fonici."
+        footerTag: "Progettata per musicisti, band live e fonici."
       }
     };
     const SCREENS = [
@@ -411,7 +434,7 @@
         badge: "ROOM CODE: K9X4 • LEADER • 4 CONNECTED",
         lines: [
           "✓ Drums (iPad Pro) — Locked to Active Song",
-          "✓ Guitar (Surface) — Locked to Active Song",
+          "✓ Guitar (Android Tab) — Locked to Active Song",
           "✓ Vocals (iPhone) — Locked to Active Song"
         ],
         cueEn: "📡 Zero cables • Automatic song switch & flashing stage cues",
@@ -424,8 +447,10 @@
 
     function renderScreen() {
       const s = SCREENS[currentScreen];
-      document.getElementById("frameBarTitle").textContent = s.bar;
+      const barEl = document.getElementById("frameBarTitle");
+      if (barEl) barEl.textContent = s.bar;
       const container = document.getElementById("screenDisplay");
+      if (!container) return;
       const cueText = currentLang === "en" ? s.cueEn : s.cueIt;
 
       container.innerHTML = `
@@ -433,7 +458,7 @@
         <div id="fallbackMock" style="display:none;">
           <div class="mock-top">
             <span class="mono mock-badge">${s.badge}</span>
-            <span class="mock-hint">${currentLang === "en" ? "Tip: drop real PNGs in /screenshots/" : "Tip: metti i PNG reali in /screenshots/"}</span>
+            <span class="mock-hint">${currentLang === "en" ? "Drop real PNGs in /screenshots/" : "Metti i PNG reali in /screenshots/"}</span>
           </div>
           <div class="mono">
             ${s.lines.map(l => `<div class="mock-line">${l}</div>`).join("")}
@@ -450,10 +475,11 @@
     function applyLang(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
-      document.getElementById("langLabel").textContent = lang.toUpperCase();
+      const lbl = document.getElementById("langLabel");
+      if (lbl) lbl.textContent = lang.toUpperCase();
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (DICT[lang][key]) el.textContent = DICT[lang][key];
+        if (DICT[lang] && DICT[lang][key]) el.textContent = DICT[lang][key];
       });
       renderScreen();
     }
