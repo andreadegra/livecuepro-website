@@ -95,7 +95,36 @@
     .dot { width: 10px; height: 10px; border-radius: 50%; }
     .dot.r { background: #ef4444; } .dot.y { background: #f59e0b; } .dot.g { background: #10b981; }
     .v-pill { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: #34d399; padding: 2px 8px; border-radius: 6px; font-weight: 900; font-size: 10px; }
-    .screen-box { background: #09090b; border: 1px solid #27272a; border-radius: 16px; padding: 24px; min-height: 270px; }
+           .screen-box {
+      background: #09090b; border: 1px solid #27272a; border-radius: 14px;
+      padding: 8px; overflow: hidden;
+    }
+    .zoom-hint {
+      text-align: center; font-size: 11px; color: #a1a1aa; margin-top: 10px;
+    }
+    #imgModal {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(0, 0, 0, 0.92); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 16px; cursor: zoom-out;
+    }
+    #imgModal.open { display: flex; }
+    #imgModal img {
+      max-width: 100%; max-height: 92vh; border-radius: 12px;
+      border: 1px solid #3f3f46; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    }
+    #imgModalClose {
+      position: fixed; top: 16px; right: 16px; background: #18181b; color: #fff;
+      border: 1px solid #3f3f46; width: 38px; height: 38px; border-radius: 50%;
+      font-size: 18px; font-weight: 900;
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .stage-box { padding: 24px; }
+      .device-frame { padding: 10px; border-radius: 16px; }
+      .screen-box { padding: 4px; border-radius: 10px; }
+    }
+
+
     .mock-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #27272a; margin-bottom: 16px; }
     .mock-badge { color: #34d399; font-size: 12px; font-weight: 800; }
     .mock-hint { background: #18181b; border: 1px solid #3f3f46; color: #a1a1aa; padding: 2px 10px; border-radius: 999px; font-size: 10px; }
@@ -332,6 +361,10 @@
       </div>
     </div>
   </section>
+  <div id="imgModal" onclick="this.classList.remove('open')">
+    <button id="imgModalClose" type="button" aria-label="Close">✕</button>
+    <img id="imgModalTarget" src="" alt="Full screen preview" />
+  </div>
 
   <footer>
     <div class="footer-inner">
@@ -440,6 +473,10 @@
 
     let currentLang = "en";
     let currentScreen = 0;
+    function openZoom(src) {
+      document.getElementById("imgModalTarget").src = src;
+      document.getElementById("imgModal").classList.add("open");
+    }
 
     function renderScreen() {
       const s = SCREENS[currentScreen];
@@ -450,7 +487,9 @@
       const cueText = currentLang === "en" ? s.cueEn : s.cueIt;
 
       container.innerHTML = `
-        <img src="${s.img}" alt="${s.bar}" onerror="this.style.display='none'; document.getElementById('fallbackMock').style.display='block';" style="width:100%; max-height:420px; object-fit:contain; border-radius:12px; border:1px solid #27272a; display:block; margin:0 auto;" />
+                <img src="${s.img}" alt="${s.bar}" onclick="openZoom(this.src)" onerror="this.style.display='none'; document.getElementById('fallbackMock').style.display='block';" style="width:100%; height:auto; border-radius:10px; display:block; cursor:zoom-in;" />
+        <div class="zoom-hint">${currentLang === "en" ? "🔍 Tap screenshot to view full screen" : "🔍 Tocca lo screenshot per ingrandirlo a schermo intero"}</div>
+
         <div id="fallbackMock" style="display:none;">
           <div class="mock-top">
             <span class="mono mock-badge">${s.badge}</span>
