@@ -3,560 +3,445 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LiveCue PRO | Run the Whole Live Show</title>
-  <meta name="description" content="Setlists, auto-scroll lyrics & chords, anchored PDF annotations, MIDI Program Change, P2P Band Sync, Stage Plot and GigSplit—one stage-ready console for iPad, iPhone & Android." />
+  <title>LiveCue PRO — Stage &amp; Band Performance Suite</title>
+  <meta name="description" content="Offline-first live performance app for bands and musicians: synced setlists, auto-scroll lyrics & chords, anchored PDF scores, MIDI Program Change, and FOH stage plots." />
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
   <style>
     :root {
       --bg: #09090b;
-      --surface: #111114;
-      --card: #16161a;
-      --card-2: #1c1c21;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
+      --surface: #121216;
+      --card: #18181d;
+      --card-alt: #1f1f26;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(255, 255, 255, 0.16);
       --text: #fafafa;
       --muted: #a1a1aa;
       --dim: #71717a;
       --emerald: #10b981;
-      --emerald-light: #34d399;
+      --emerald-hi: #34d399;
       --amber: #fcd34d;
-      --red: #ef4444;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
-    body { background: var(--bg); line-height: 1.55; overflow-x: hidden; }
+    body { background: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.12), transparent 55%), var(--bg); line-height: 1.6; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
 
-    /* Top Nav */
-    header { position: sticky; top: 0; z-index: 50; background: rgba(9, 9, 11, 0.9); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-    .wordmark { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 0.04em; font-size: 1rem; text-transform: uppercase; }
-    .wordmark img { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--border-strong); }
-    .wordmark .dot { color: var(--emerald); }
-    .nav-menu { display: flex; gap: 24px; font-size: 0.84rem; font-weight: 600; color: var(--muted); }
-    .nav-menu a:hover { color: #fff; }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
-    .btn-ghost { background: var(--card); border: 1px solid var(--border-strong); color: var(--text); padding: 7px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
-    .btn-primary { background: var(--emerald); color: #042f1e; padding: 8px 15px; border-radius: 8px; font-size: 0.82rem; font-weight: 800; border: none; cursor: pointer; transition: 0.18s; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-primary:hover { background: var(--emerald-light); transform: translateY(-1px); }
-    .btn-secondary { background: var(--card-2); color: #fff; border: 1px solid var(--border-strong); padding: 11px 18px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: 0.18s; }
-    .btn-secondary:hover { border-color: var(--amber); color: var(--amber); }
+    /* Navbar */
+    header { position: sticky; top: 0; z-index: 40; background: rgba(9, 9, 11, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border-hi); }
+    .nav-links { display: flex; gap: 26px; font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-lang { background: var(--card); border: 1px solid var(--border-hi); color: var(--text); padding: 7px 12px; border-radius: 9px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .btn-lang:hover { border-color: var(--amber); color: var(--amber); }
+    .btn-emerald { background: var(--emerald); color: #052e16; font-weight: 800; font-size: 0.85rem; padding: 9px 16px; border-radius: 9px; border: none; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-emerald:hover { background: var(--emerald-hi); transform: translateY(-1px); }
+    .btn-outline { background: var(--card); color: #fff; border: 1px solid var(--border-hi); font-weight: 700; font-size: 0.9rem; padding: 12px 20px; border-radius: 11px; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; }
+    .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
 
     /* Hero */
-    .hero { padding: 64px 0 48px; }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
-    .kicker { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); font-weight: 700; margin-bottom: 12px; display: block; }
-    .hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 16px; }
-    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 520px; margin-bottom: 26px; }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-    .hero-btns .btn-primary { padding: 12px 20px; font-size: 0.9rem; border-radius: 10px; }
-    .meta-tags { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
-    .meta-tags span { background: var(--card); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; }
-    .hero-frame { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; padding: 12px; box-shadow: 0 28px 70px rgba(0,0,0,0.75); }
-    .hero-frame img { width: 100%; border-radius: 10px; display: block; cursor: zoom-in; }
-    .ticker { margin-top: 44px; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.14em; color: var(--dim); font-weight: 700; }
-    .ticker strong { color: var(--emerald); }
+    .hero { padding: 76px 0 56px; text-align: center; }
+    .pill-release { display: inline-flex; align-items: center; gap: 8px; background: rgba(252, 211, 77, 0.1); border: 1px solid rgba(252, 211, 77, 0.28); color: var(--amber); padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 22px; }
+    .hero h1 { font-size: clamp(2.25rem, 5vw, 3.7rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.03em; max-width: 840px; margin: 0 auto 18px; }
+    .hero h1 span { color: var(--emerald-hi); }
+    .hero p { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.15rem); max-width: 680px; margin: 0 auto 30px; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 24px; }
+    .hero-cta .btn-emerald { padding: 12px 22px; font-size: 0.92rem; border-radius: 11px; }
+    .trust-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; font-size: 0.82rem; font-weight: 600; color: var(--dim); margin-bottom: 44px; }
+    .trust-strip span b { color: var(--emerald); }
 
+    /* Showcase Frame */
+    .showcase-shell { background: var(--surface); border: 1px solid var(--border-hi); border-radius: 22px; padding: 16px; box-shadow: 0 30px 80px rgba(0,0,0,0.75); text-align: left; }
+    .showcase-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .mod-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mod-pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 7px 13px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .mod-pill:hover { color: #fff; }
+    .mod-pill.active { background: var(--amber); color: #09090b; border-color: var(--amber); font-weight: 800; }
+    .zoom-hint { font-size: 0.75rem; color: var(--dim); font-weight: 600; }
+    .viewport { aspect-ratio: 16 / 10; max-height: 590px; background: #09090b; border-radius: 14px; border: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: zoom-in; }
+    .viewport img { width: 100%; height: 100%; object-fit: contain; }
     /* Sections */
-    .sec { padding: 76px 0; border-bottom: 1px solid var(--border); }
-    .sec-num { font-family: var(--mono); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; color: var(--emerald); text-transform: uppercase; margin-bottom: 10px; display: block; }
-    .sec-title { font-size: clamp(1.8rem, 3.4vw, 2.55rem); font-weight: 900; letter-spacing: -0.025em; line-height: 1.12; max-width: 680px; margin-bottom: 14px; }
-    .sec-lead { color: var(--muted); font-size: 1rem; max-width: 620px; margin-bottom: 40px; }
+    .section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .sec-intro { max-width: 660px; margin-bottom: 40px; }
+    .sec-tag { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); display: block; margin-bottom: 8px; }
+    .sec-intro h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); font-weight: 900; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 10px; }
+    .sec-intro p { color: var(--muted); font-size: 0.98rem; }
 
-    /* 01 Console Modules (CueRig-style interactive hardware strips) */
-    .rig-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .rig-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-    .rig-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 0.72rem; color: var(--dim); letter-spacing: 0.08em; margin-bottom: 16px; }
-    .rig-head .led { color: var(--emerald); font-weight: 800; }
-    .hw-panel { background: #0c0c0f; border: 1px solid var(--border-strong); border-radius: 12px; padding: 14px; margin-bottom: 18px; }
-    .hw-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .hw-btn { flex: 1; min-width: 72px; background: var(--card-2); border: 1px solid var(--border-strong); color: #fff; font-family: var(--mono); font-size: 0.74rem; font-weight: 800; padding: 10px 8px; border-radius: 8px; text-align: center; cursor: pointer; transition: 0.15s; }
-    .hw-btn:hover { border-color: var(--amber); }
-    .hw-btn.active-em { background: rgba(16, 185, 129, 0.18); border-color: var(--emerald); color: var(--emerald-light); }
-    .hw-btn.active-am { background: rgba(252, 211, 77, 0.16); border-color: var(--amber); color: var(--amber); }
-    .hw-btn.panic { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
-    .key-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-    .key-pad { background: var(--card-2); border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 0.74rem; font-weight: 800; padding: 8px 4px; border-radius: 7px; text-align: center; cursor: pointer; }
-    .key-pad.sel { background: var(--amber); color: #09090b; border-color: var(--amber); }
-    .cue-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 0.74rem; }
-    .cue-pill { padding: 6px 10px; border-radius: 6px; background: var(--card-2); border: 1px solid var(--border); font-weight: 800; }
-    .cue-pill.live { background: var(--emerald); color: #042f1e; border-color: var(--emerald); }
-    .meters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-family: var(--mono); font-size: 0.68rem; }
-    .meter-col { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 4px; }
-    .meter-bar { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--emerald) 75%, var(--amber) 92%, var(--red) 100%); margin: 6px 0; }
-    .rig-card h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 6px; }
-    .rig-card p { font-size: 0.88rem; color: var(--muted); }
+    /* Bento Grid (Asymmetric) */
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .b-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; transition: 0.2s; }
+    .b-card:hover { border-color: rgba(16, 185, 129, 0.35); transform: translateY(-2px); }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .b-badge { display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 9px; border-radius: 6px; background: rgba(16, 185, 129, 0.14); color: var(--emerald-hi); margin-bottom: 12px; }
+    .b-badge.am { background: rgba(252, 211, 77, 0.14); color: var(--amber); }
+    .b-card h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 8px; }
+    .b-card p { font-size: 0.9rem; color: var(--muted); }
 
-    /* 02 Workspace Switcher */
-    .ws-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 20px; padding: 18px; margin-bottom: 24px; }
-    .ws-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
-    .ws-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ws-tab { background: var(--card); border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 0.74rem; font-weight: 700; padding: 7px 12px; border-radius: 8px; cursor: pointer; }
-    .ws-tab.active { background: var(--amber); color: #09090b; border-color: var(--amber); font-weight: 800; }
-    .ws-screen { aspect-ratio: 16 / 10; max-height: 580px; background: #09090b; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: zoom-in; }
-    .ws-screen img { width: 100%; height: 100%; object-fit: contain; }
-    .device-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .dev-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
-    .dev-tag { font-family: var(--mono); font-size: 0.72rem; color: var(--amber); font-weight: 800; letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
+    /* Rehearsal to Encore (3 Columns) */
+    .flow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .flow-step { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+    .flow-num { width: 32px; height: 32px; border-radius: 8px; background: var(--card-alt); border: 1px solid var(--border-hi); color: var(--amber); font-weight: 900; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .flow-step h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+    .flow-step p { font-size: 0.88rem; color: var(--muted); }
 
-    /* 03 Prep to Platform (3 Steps) */
-    .steps-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .step-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; position: relative; }
-    .step-badge { display: inline-block; font-family: var(--mono); font-size: 0.74rem; font-weight: 800; color: var(--emerald-light); background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 4px 10px; border-radius: 6px; margin-bottom: 14px; }
-    .step-card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
-    .step-card p { font-size: 0.88rem; color: var(--muted); }
+    /* Offline & Hardware Split */
+    .split-panel { background: linear-gradient(135deg, var(--card), var(--surface)); border: 1px solid var(--border-hi); border-radius: 22px; padding: 38px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; align-items: center; }
+    .split-panel h2 { font-size: clamp(1.6rem, 2.8vw, 2.15rem); font-weight: 900; letter-spacing: -0.02em; margin: 6px 0 12px; }
+    .split-panel p { color: var(--muted); font-size: 0.95rem; }
+    .hw-list { display: grid; gap: 12px; }
+    .hw-item { background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px; }
+    .hw-item strong { display: block; font-size: 0.9rem; color: var(--emerald-hi); margin-bottom: 2px; }
+    .hw-item span { font-size: 0.82rem; color: var(--muted); }
 
-    /* 04 Signal Chain (6 Details) */
-    .chain-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .chain-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
-    .chain-item span { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--amber); display: block; margin-bottom: 8px; }
-    .chain-item h3 { font-size: 1.02rem; font-weight: 800; margin-bottom: 6px; }
-    .chain-item p { font-size: 0.86rem; color: var(--muted); }
+    /* FAQ */
+    .faq-wrap { display: grid; gap: 12px; max-width: 820px; }
+    details.q-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    details.q-box summary { font-weight: 800; font-size: 0.96rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.q-box summary::after { content: "+"; color: var(--amber); font-size: 1.2rem; font-weight: 900; }
+    details.q-box[open] summary::after { content: "−"; }
+    details.q-box p { margin-top: 10px; font-size: 0.88rem; color: var(--muted); }
 
-    /* 05 FAQ */
-    .faq-list { display: grid; gap: 12px; max-width: 820px; }
-    details.faq { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
-    details.faq summary { font-weight: 800; font-size: 0.98rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    details.faq summary::after { content: "+"; font-family: var(--mono); color: var(--emerald); font-size: 1.2rem; }
-    details.faq[open] summary::after { content: "−"; }
-    details.faq p { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+    /* Bottom Banner & Footer */
+    .bottom-cta { text-align: center; background: var(--card); border: 1px solid var(--border-hi); border-radius: 24px; padding: 48px 24px; }
+    .bottom-cta img { width: 60px; height: 60px; border-radius: 15px; border: 1px solid var(--border-hi); margin-bottom: 16px; }
+    .bottom-cta h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 900; margin-bottom: 10px; }
+    .bottom-cta p { color: var(--muted); max-width: 540px; margin: 0 auto 24px; font-size: 0.95rem; }
 
-    /* Final CTA & Footer */
-    .final-cta { text-align: center; padding: 76px 0; }
-    .final-cta img { width: 58px; height: 58px; border-radius: 14px; border: 1px solid var(--border-strong); margin-bottom: 16px; }
-    .final-cta h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); font-weight: 900; letter-spacing: -0.025em; margin-bottom: 10px; }
-    .final-cta p { color: var(--muted); max-width: 520px; margin: 0 auto 24px; }
     footer { border-top: 1px solid var(--border); padding: 28px 0; font-size: 0.82rem; color: var(--dim); }
-    .foot-flex { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .foot-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
     .foot-links { display: flex; gap: 18px; color: var(--muted); font-weight: 600; }
     .foot-links a:hover { color: #fff; }
 
     /* Modals & Lightbox */
-    .overlay { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.88); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .overlay { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.88); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; }
     .overlay.open { display: flex; }
-    .modal { background: var(--card); border: 1px solid var(--border-strong); border-radius: 18px; max-width: 540px; width: 100%; padding: 24px; max-height: 85vh; overflow-y: auto; }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; }
-    .x-btn { background: var(--card-2); color: #fff; border: 1px solid var(--border); width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-weight: 800; }
-    .input-row { display: flex; gap: 8px; margin-top: 14px; }
-    .input-row input { flex: 1; background: #09090b; border: 1px solid var(--border-strong); color: #fff; padding: 10px 12px; border-radius: 9px; font-size: 0.9rem; }
-    .lb-img { max-width: 94vw; max-height: 86vh; border-radius: 12px; border: 1px solid var(--border-strong); }
+    .modal-card { background: var(--card); border: 1px solid var(--border-hi); border-radius: 18px; max-width: 520px; width: 100%; padding: 24px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; }
+    .x-btn { background: var(--card-alt); color: #fff; border: 1px solid var(--border); width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-weight: 800; }
+    .mail-form { display: flex; gap: 8px; margin-top: 14px; }
+    .mail-form input { flex: 1; background: #09090b; border: 1px solid var(--border-hi); color: #fff; padding: 10px 12px; border-radius: 9px; font-size: 0.9rem; }
+    .lb-img { max-width: 94vw; max-height: 86vh; border-radius: 12px; border: 1px solid var(--border-hi); }
 
     @media (max-width: 900px) {
-      .hero-grid, .rig-grid, .device-split, .steps-3, .chain-6 { grid-template-columns: 1fr; }
+      .span-7, .span-5, .span-4 { grid-column: span 12; }
+      .flow-grid, .split-panel { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .nav-menu { display: none; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
-
 <body>
   <header>
-    <div class="wrap nav">
-      <a href="#top" class="wordmark">
+    <div class="container nav">
+      <a href="#top" class="brand">
         <img src="logo.png" alt="LiveCue PRO" />
-        <span>LIVECUE PRO<span class="dot">.</span></span>
+        <span>LiveCue PRO</span>
       </a>
-      <nav class="nav-menu">
-        <a href="#rig" data-i18n="nav_rig">Stage Rig</a>
-        <a href="#workspace" data-i18n="nav_ws">Devices</a>
-        <a href="#workflow" data-i18n="nav_wf">Workflow</a>
-        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <nav class="nav-links">
+        <a href="#showcase" data-i18n="nav_1">Interface</a>
+        <a href="#toolkit" data-i18n="nav_2">Toolkit</a>
+        <a href="#workflow" data-i18n="nav_3">Workflow</a>
+        <a href="#faq" data-i18n="nav_4">FAQ</a>
       </nav>
-      <div class="nav-right">
-        <button id="langBtn" class="btn-ghost" type="button">🌐 IT</button>
-        <button class="btn-primary open-list" type="button" data-i18n="cta_list">Join the launch list</button>
+      <div class="nav-actions">
+        <button id="langBtn" class="btn-lang" type="button">🌐 IT</button>
+        <button class="btn-emerald open-waitlist" type="button" data-i18n="cta_notify">Get Launch Access</button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- HERO -->
     <section class="hero">
-      <div class="wrap">
-        <div class="hero-grid">
+      <div class="container">
+        <div class="pill-release" data-i18n="badge">RELEASE 2.5 • iOS, iPadOS &amp; ANDROID</div>
+        <h1 data-i18n="hero_h1">Your entire live show, <span>one tap away on stage.</span></h1>
+        <p data-i18n="hero_p">
+          Synced setlists, auto-scroll lyrics &amp; chords, anchored PDF scores, automated MIDI Program Change, P2P band sync, and FOH stage plots—engineered to run 100% offline.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-emerald open-waitlist" type="button" data-i18n="cta_notify">Get Launch Access</button>
+          <a href="#toolkit" class="btn-outline" data-i18n="cta_explore">Explore v2.5 Features →</a>
+        </div>
+        <div class="trust-strip">
+          <span><b>✓</b> <span data-i18n="tr_1">100% Local-First</span></span>
+          <span><b>✓</b> <span data-i18n="tr_2">MIDI Program Change</span></span>
+          <span><b>✓</b> <span data-i18n="tr_3">P2P Stage Sync</span></span>
+          <span><b>✓</b> <span data-i18n="tr_4">Bluetooth Pedal Ready</span></span>
+        </div>
+
+        <div id="showcase" class="showcase-shell">
+          <div class="showcase-bar">
+            <div class="mod-pills" id="modPills">
+              <button class="mod-pill active" data-img="screenshots/live-view.png" data-i18n="m1">Live Setlist</button>
+              <button class="mod-pill" data-img="screenshots/pdf-score.png" data-i18n="m2">PDF Scores &amp; Pen</button>
+              <button class="mod-pill" data-img="screenshots/stage-plot.png" data-i18n="m3">Stage Plot</button>
+              <button class="mod-pill" data-img="screenshots/stage-plot-2.png" data-i18n="m4">Input List</button>
+              <button class="mod-pill" data-img="screenshots/band-sync.png" data-i18n="m5">P2P Band Sync</button>
+              <button class="mod-pill" data-img="screenshots/uility.png" data-i18n="m6">Stage Utilities</button>
+            </div>
+            <span class="zoom-hint" data-i18n="zoom_txt">Click screen to expand</span>
+          </div>
+          <div class="viewport" id="viewport">
+            <img id="previewImg" src="screenshots/live-view.png" alt="LiveCue PRO Live View" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="toolkit" class="section">
+      <div class="container">
+        <div class="sec-intro">
+          <span class="sec-tag" data-i18n="tk_tag">COMPLETE STAGE TOOLKIT</span>
+          <h2 data-i18n="tk_h2">Six dedicated modules. Zero cloud dependency.</h2>
+          <p data-i18n="tk_p">Every tool you rely on during soundcheck, performance, and load-out lives inside one fast, dark-stage interface.</p>
+        </div>
+
+        <div class="bento">
+          <article class="b-card span-7">
+            <span class="b-badge am" data-i18n="b1_tag">NEW IN V2.5 • MIDI + LYRICS</span>
+            <h3 data-i18n="b1_h">Setlists, Auto-Scroll Lyrics &amp; MIDI Automation</h3>
+            <p data-i18n="b1_p">Import lyrics and chords, transpose keys by semitones (EN &amp; IT notation), run per-song visual BPM click, and send MIDI Program Change &amp; Bank Select MSB/LSB automatically on song load—complete with a dedicated MIDI Panic control.</p>
+          </article>
+
+          <article class="b-card span-5">
+            <span class="b-badge" data-i18n="b2_tag">ANCHORED ANNOTATIONS</span>
+            <h3 data-i18n="b2_h">PDF Scores &amp; Built-In Staff Paper</h3>
+            <p data-i18n="b2_p">Open multi-page PDF charts in instant scroll mode, mark dynamics with pen and highlighter strokes locked to the page, or sketch quick parts on integrated manuscript paper.</p>
+          </article>
+
+          <article class="b-card span-4">
+            <span class="b-badge" data-i18n="b3_tag">REAL-TIME SYNC</span>
+            <h3 data-i18n="b3_h">P2P Live Band Sync</h3>
+            <p data-i18n="b3_p">Pair every tablet on stage using a 4-character room code. Song transitions and flashing Live Cue alerts sync instantaneously while keeping each player's private notes intact.</p>
+          </article>
+
+          <article class="b-card span-4">
+            <span class="b-badge" data-i18n="b4_tag">FOH READY</span>
+            <h3 data-i18n="b4_h">Stage Plot &amp; Input List</h3>
+            <p data-i18n="b4_p">Arrange your visual stage map by drag-and-drop, configure mixer patch channels and Aux sends, and export a clean A4 PDF technical rider for the sound engineer.</p>
+          </article>
+
+          <article class="b-card span-4">
+            <span class="b-badge" data-i18n="b5_tag">UTILITIES + ADMIN</span>
+            <h3 data-i18n="b5_h">Stage Utilities, GigSplit &amp; Gear Vault</h3>
+            <p data-i18n="b5_p">Tap-Tempo metronome, chromatic tuner, venue curfew countdown, dB meter, transparent gig payout splits, and serialized instrument inventory.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section">
+      <div class="container">
+        <div class="sec-intro">
+          <span class="sec-tag" data-i18n="wf_tag">FROM REHEARSAL TO ENCORE</span>
+          <h2 data-i18n="wf_h2">Built for fast soundchecks and dark stages.</h2>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-step">
+            <div class="flow-num">1</div>
+            <h3 data-i18n="w1_h">Prepare your charts &amp; MIDI</h3>
+            <p data-i18n="w1_p">Store lyrics, PDF scores, pen markings, tempo BPM, and MIDI patch changes inside each song on your tablet or phone.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">2</div>
+            <h3 data-i18n="w2_h">Sync the band &amp; brief FOH</h3>
+            <p data-i18n="w2_p">Share the A4 Stage Plot PDF with the sound engineer and link your bandmates' tablets offline over local Wi-Fi or hotspot.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">3</div>
+            <h3 data-i18n="w3_h">Play hands-free &amp; settle up</h3>
+            <p data-i18n="w3_p">Turn pages with Bluetooth pedals during the set, then calculate expenses and band member payouts in seconds with GigSplit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split-panel">
           <div>
-            <span class="kicker" data-i18n="hero_kicker">RELEASE 2.5 • THE LIVE STAGE PERFORMANCE CONSOLE</span>
-            <h1 data-i18n="hero_h1">LiveCue PRO — Run the whole show.</h1>
-            <p data-i18n="hero_p">
-              Synced setlists, auto-scroll lyrics &amp; chords, anchored PDF scores, automated MIDI Program Change, P2P band sync, and FOH stage plots—one focused instrument for live musicians on iPad, iPhone, and Android.
-            </p>
-            <div class="hero-btns">
-              <button class="btn-primary open-list" type="button" data-i18n="cta_list">Join the launch list</button>
-              <a href="#rig" class="btn-secondary" data-i18n="cta_see">See the live rig →</a>
-            </div>
-            <div class="meta-tags">
-              <span>iPadOS</span>
-              <span>iOS</span>
-              <span>Android</span>
-              <span data-i18n="tag_off">100% Offline-First</span>
-            </div>
+            <span class="sec-tag" data-i18n="off_tag">100% OFFLINE ARCHITECTURE</span>
+            <h2 data-i18n="off_h2">Basement club with zero signal? No problem.</h2>
+            <p data-i18n="off_p">Every song, PDF score, MIDI preset, stage plot, and payout record is stored locally on your device. No login walls, no spinning loaders when venue Wi-Fi drops.</p>
           </div>
-
-          <div class="hero-frame">
-            <img src="screenshots/live-view.png" id="heroImg" alt="LiveCue PRO Live Performance View" />
-          </div>
-        </div>
-
-        <div class="ticker">
-          <span><strong>●</strong> SETLISTS</span>
-          <span><strong>●</strong> LYRICS &amp; CHORDS</span>
-          <span><strong>●</strong> PDF SCORES</span>
-          <span><strong>●</strong> MIDI PC</span>
-          <span><strong>●</strong> P2P SYNC</span>
-          <span><strong>●</strong> STAGE PLOT</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 01 THE LIVE RIG -->
-    <section id="rig" class="sec">
-      <div class="wrap">
-        <span class="sec-num" data-i18n="s1_num">01 / THE LIVE RIG</span>
-        <h2 class="sec-title" data-i18n="s1_title">Everything visible. Nothing in the way.</h2>
-        <p class="sec-lead" data-i18n="s1_lead">
-          LiveCue PRO turns charts, lyrics, MIDI rig switching, and stage communication into a single legible performance surface. Big targets. Clear state. Zero menu hunting mid-song.
-        </p>
-
-        <div class="rig-grid">
-          <!-- Card 1: Transport & MIDI -->
-          <div class="rig-card">
-            <div>
-              <div class="rig-head">
-                <span>SETLIST &amp; MIDI / CH 01</span>
-                <span class="led">● PC 042 SENT</span>
-              </div>
-              <div class="hw-panel">
-                <div class="hw-row">
-                  <button class="hw-btn active-em" type="button">▶ SCROLL</button>
-                  <button class="hw-btn" type="button">■ STOP</button>
-                  <button class="hw-btn active-am" type="button">▶▶ NEXT</button>
-                  <button class="hw-btn panic" type="button">! PANIC</button>
-                </div>
-              </div>
+          <div class="hw-list">
+            <div class="hw-item">
+              <strong data-i18n="hw1_t">Bluetooth &amp; MIDI Controllers</strong>
+              <span data-i18n="hw1_d">AirTurn, PageFlip, iRig BlueTurn, keyboard pedals &amp; standard MIDI interfaces</span>
             </div>
-            <div>
-              <h3 data-i18n="r1_h">Built for the moment your hands are full.</h3>
-              <p data-i18n="r1_p">Advance songs, trigger smooth auto-scroll, and fire MIDI Program Change &amp; Bank Select automatically with Bluetooth pedals or on-screen stage controls.</p>
-            </div>
-          </div>
-
-          <!-- Card 2: Instant Key Transpose -->
-          <div class="rig-card">
-            <div>
-              <div class="rig-head">
-                <span>KEY TRANSPOSE / 12 SEMITONES</span>
-                <span class="led" id="keyReadout">KEY: E MAJOR</span>
-              </div>
-              <div class="hw-panel">
-                <div class="key-grid" id="keyGrid">
-                  <div class="key-pad">C</div><div class="key-pad">D♭</div><div class="key-pad">D</div>
-                  <div class="key-pad">E♭</div><div class="key-pad sel">E</div><div class="key-pad">F</div>
-                  <div class="key-pad">G♭</div><div class="key-pad">G</div><div class="key-pad">A♭</div>
-                  <div class="key-pad">A</div><div class="key-pad">B♭</div><div class="key-pad">B</div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3 data-i18n="r2_h">Twelve keys. One touch away.</h3>
-              <p data-i18n="r2_p">Transpose chord charts instantly in both English (C, D, E) and Italian (Do, Re, Mi) notation without breaking line alignment.</p>
-            </div>
-          </div>
-
-          <!-- Card 3: P2P Band Sync -->
-          <div class="rig-card">
-            <div>
-              <div class="rig-head">
-                <span>P2P BAND SYNC / ROOM #49A2</span>
-                <span class="led">4 DEVICES LINKED</span>
-              </div>
-              <div class="hw-panel">
-                <div class="cue-bar">
-                  <span class="cue-pill">CHORUS 2</span>
-                  <span class="cue-pill live">★ REPEAT BRIDGE</span>
-                  <span class="cue-pill">OUTRO</span>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3 data-i18n="r3_h">Know what happens next.</h3>
-              <p data-i18n="r3_p">Connect every tablet on stage with a 4-character room code. Song jumps and flashing Live Cue banners sync in real time while preserving personal annotations.</p>
-            </div>
-          </div>
-
-          <!-- Card 4: FOH Stage Plot & Utility Meters -->
-          <div class="rig-card">
-            <div>
-              <div class="rig-head">
-                <span>FOH &amp; STAGE METERS / 124 BPM</span>
-                <span class="led">78.4 dB SPL</span>
-              </div>
-              <div class="hw-panel">
-                <div class="meters">
-                  <div class="meter-col"><strong>CH 01</strong><div class="meter-bar"></div><span>VOCAL</span></div>
-                  <div class="meter-col"><strong>CH 02</strong><div class="meter-bar"></div><span>GUITAR</span></div>
-                  <div class="meter-col"><strong>AUX 1</strong><div class="meter-bar"></div><span>IEM L/R</span></div>
-                  <div class="meter-col"><strong>CURFEW</strong><div class="meter-bar"></div><span>00:42:10</span></div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3 data-i18n="r4_h">A real stage desk, right where you need it.</h3>
-              <p data-i18n="r4_p">Build drag-and-drop Stage Plots with A4 PDF rider export, monitor sound levels with the dB meter, and keep the set on schedule with the curfew clock.</p>
+            <div class="hw-item">
+              <strong data-i18n="hw2_t">1-Click JSON Archive Backup</strong>
+              <span data-i18n="hw2_d">Export and restore full band libraries across iOS and Android devices</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 ONE SYSTEM / TWO SCALES -->
-    <section id="workspace" class="sec">
-      <div class="wrap">
-        <span class="sec-num" data-i18n="s2_num">02 / ONE SYSTEM • ALL SCREENS</span>
-        <h2 class="sec-title" data-i18n="s2_title">The same confidence, from pocket to stage stand.</h2>
-        <p class="sec-lead" data-i18n="s2_lead">
-          LiveCue PRO adapts the console to every display. Switch between live views below to inspect the full interface.
-        </p>
-
-        <div class="ws-box">
-          <div class="ws-top">
-            <div class="ws-tabs" id="wsTabs">
-              <button class="ws-tab active" data-img="screenshots/live-view.png" data-i18n="t1">01 / LIVE VIEW</button>
-              <button class="ws-tab" data-img="screenshots/pdf-score.png" data-i18n="t2">02 / PDF SCORES</button>
-              <button class="ws-tab" data-img="screenshots/stage-plot.png" data-i18n="t3">03 / STAGE PLOT</button>
-              <button class="ws-tab" data-img="screenshots/stage-plot-2.png" data-i18n="t4">04 / INPUT LIST</button>
-              <button class="ws-tab" data-img="screenshots/band-sync.png" data-i18n="t5">05 / BAND SYNC</button>
-              <button class="ws-tab" data-img="screenshots/uility.png" data-i18n="t6">06 / UTILITIES</button>
-            </div>
-            <span class="kicker" style="margin:0;">CLICK TO ZOOM</span>
-          </div>
-          <div class="ws-screen" id="wsScreen">
-            <img id="wsImg" src="screenshots/live-view.png" alt="LiveCue PRO Workspace" />
-          </div>
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="sec-intro">
+          <span class="sec-tag">FAQ</span>
+          <h2 data-i18n="faq_h2">Common questions before showtime.</h2>
         </div>
 
-        <div class="device-split">
-          <div class="dev-card">
-            <span class="dev-tag">IPAD &amp; ANDROID TABLETS • LANDSCAPE STAGE VIEW</span>
-            <h3 data-i18n="d1_h">Full multi-pane performance console.</h3>
-            <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;" data-i18n="d1_p">Side-by-side setlist queue, high-contrast lyrics or PDF score, instant key transposition, and live band status always in view.</p>
-          </div>
-          <div class="dev-card">
-            <span class="dev-tag">IPHONE &amp; ANDROID PHONES • HANDHELD DECK</span>
-            <h3 data-i18n="d2_h">Not a shrunk tablet. A focused handheld rig.</h3>
-            <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;" data-i18n="d2_p">Oversized touch targets, instant pedal navigation, and quick access to tuner, metronome, and GigSplit payouts right from your pocket.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 FROM PREP TO PLATFORM -->
-    <section id="workflow" class="sec">
-      <div class="wrap">
-        <span class="sec-num" data-i18n="s3_num">03 / FROM PREP TO STAGE</span>
-        <h2 class="sec-title" data-i18n="s3_title">Prepare deeply. Perform simply.</h2>
-        <p class="sec-lead" data-i18n="s3_lead">The organization happens before soundcheck. On stage, LiveCue PRO presents only the next song and the state of every cue.</p>
-
-        <div class="steps-3">
-          <div class="step-card">
-            <span class="step-badge">01 • BUILD</span>
-            <h3 data-i18n="w1_h">Program the song</h3>
-            <p data-i18n="w1_p">Attach lyrics, chords, multi-page PDF charts, anchored freehand pen notes, tempo BPM, and MIDI Program Change presets inside each song.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-badge">02 • ORDER</span>
-            <h3 data-i18n="w2_h">Assemble the set</h3>
-            <p data-i18n="w2_p">Reorder setlists by drag-and-drop, generate the A4 Stage Plot PDF for the sound engineer, and back up the entire show in one JSON file.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-badge">03 • PERFORM</span>
-            <h3 data-i18n="w3_h">Run one live surface</h3>
-            <p data-i18n="w3_p">Step through the show hands-free with Bluetooth pedals, sync every band tablet offline over P2P, and split the gig fee with GigSplit afterward.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 SIGNAL CHAIN -->
-    <section class="sec">
-      <div class="wrap">
-        <span class="sec-num" data-i18n="s4_num">04 / COMPLETE TOOLKIT</span>
-        <h2 class="sec-title" data-i18n="s4_title">Purpose-built details. Not feature clutter.</h2>
-
-        <div class="chain-6">
-          <div class="chain-item"><span>01</span><h3 data-i18n="c1_h">Lyrics &amp; Chord Engine</h3><p data-i18n="c1_p">Fast import, smooth auto-scroll, per-song visual BPM click, and instant semitone transposition.</p></div>
-          <div class="chain-item"><span>02</span><h3 data-i18n="c2_h">PDF Scores &amp; Staff Paper</h3><p data-i18n="c2_p">Multi-page PDF viewer with page-anchored pen &amp; highlighter annotations plus built-in blank manuscript paper.</p></div>
-          <div class="chain-item"><span>03</span><h3 data-i18n="c3_h">MIDI Hardware Automation</h3><p data-i18n="c3_p">Send Program Change and Bank Select MSB/LSB automatically on song load, backed by a dedicated MIDI Panic button.</p></div>
-          <div class="chain-item"><span>04</span><h3 data-i18n="c4_h">P2P Live Band Sync</h3><p data-i18n="c4_p">4-character room sync over local Wi-Fi or phone hotspot—zero internet required on stage.</p></div>
-          <div class="chain-item"><span>05</span><h3 data-i18n="c5_h">Stage Plot &amp; Utilities</h3><p data-i18n="c5_p">Drag-and-drop FOH rider builder, Tap-Tempo metronome, chromatic tuner, curfew timer, and dB meter.</p></div>
-          <div class="chain-item"><span>06</span><h3 data-i18n="c6_h">GigSplit &amp; Gear Vault</h3><p data-i18n="c6_p">Transparent gig payout calculator and full gear inventory with serial numbers, photos, and insurance PDF export.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 FAQ -->
-    <section id="faq" class="sec">
-      <div class="wrap">
-        <span class="sec-num" data-i18n="s5_num">05 / FAQ</span>
-        <h2 class="sec-title" data-i18n="s5_title">Questions before soundcheck.</h2>
-
-        <div class="faq-list">
-          <details class="faq" open>
-            <summary data-i18n="q1">Does LiveCue PRO work without internet in underground clubs?</summary>
-            <p data-i18n="a1">Yes. LiveCue PRO is 100% local-first: every song, PDF score, MIDI preset, stage plot, and payout log stays on your device. P2P Band Sync works over any local router or smartphone hotspot with zero internet access.</p>
+        <div class="faq-wrap">
+          <details class="q-box" open>
+            <summary data-i18n="q1">Do I need an internet connection to use P2P Band Sync?</summary>
+            <p data-i18n="a1">No. P2P Band Sync communicates over any local venue router or a simple smartphone hotspot with zero internet access required.</p>
           </details>
-          <details class="faq">
-            <summary data-i18n="q2">Which Bluetooth pedals and MIDI devices are supported?</summary>
-            <p data-i18n="a2">Standard Bluetooth page-turners (AirTurn, PageFlip, iRig BlueTurn, keyboard arrow pedals) and class-compliant CoreMIDI / Android MIDI interfaces for Program Change and Bank Select messages.</p>
+          <details class="q-box">
+            <summary data-i18n="q2">Can each musician keep personal notes on synced songs?</summary>
+            <p data-i18n="a2">Yes. When the band leader switches songs or sends a Live Cue alert, each tablet jumps to the right song while keeping personal chord transpositions and PDF pen markings intact.</p>
           </details>
-          <details class="faq">
-            <summary data-i18n="q3">Can I share my setlist and stage plot with bandmates or the sound engineer?</summary>
-            <p data-i18n="a3">Yes. Export clean A4 PDF Stage Plots and Input Lists for FOH engineers, or share complete band archives in one click via JSON backup files.</p>
+          <details class="q-box">
+            <summary data-i18n="q3">Which devices are supported?</summary>
+            <p data-i18n="a3">LiveCue PRO is built natively for iPad, iPhone, and Android tablets and smartphones.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- FINAL CTA -->
-    <section class="final-cta">
-      <div class="wrap">
-        <img src="logo.png" alt="LiveCue PRO" />
-        <span class="kicker" data-i18n="end_k">YOUR NEXT GIG STARTS HERE</span>
-        <h2 data-i18n="end_h">Less setup. More presence.</h2>
-        <p data-i18n="end_p">Join the launch list for LiveCue PRO v2.5 updates, early access, and App Store / Google Play availability.</p>
-        <div class="hero-btns" style="justify-content:center; margin-bottom:0;">
-          <button class="btn-primary open-list" type="button" data-i18n="cta_list">Join the launch list</button>
-          <a href="mailto:support@livecuepro.com" class="btn-secondary" data-i18n="cta_sup">Contact support</a>
+    <section class="section">
+      <div class="container">
+        <div class="bottom-cta">
+          <img src="logo.png" alt="LiveCue PRO" />
+          <h2 data-i18n="cta_h2">Ready for your next gig.</h2>
+          <p data-i18n="cta_p">Launching soon on App Store and Google Play. Join the early access list to get notified first.</p>
+          <div class="hero-cta" style="margin-bottom:0;">
+            <button class="btn-emerald open-waitlist" type="button" data-i18n="cta_notify">Get Launch Access</button>
+            <a href="mailto:support@livecuepro.com" class="btn-outline" data-i18n="cta_mail">Contact Support</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap foot-flex">
-      <div><strong>LIVECUE PRO<span style="color:var(--emerald);">.</span></strong> • v2.5 — Setlists · Scores · MIDI · Stage Plot</div>
+    <div class="container foot-bar">
+      <div><strong>LiveCue PRO</strong> • v2.5 — <span data-i18n="ft_tag">Built for working bands, musicians, and sound engineers.</span></div>
       <div class="foot-links">
         <a href="#top">Top</a>
-        <a href="mailto:support@livecuepro.com">Support</a>
-        <a href="#privacy" id="openPriv">Privacy</a>
+        <a href="#privacy" id="openPriv">Privacy &amp; Support</a>
         <span>© 2026 LiveCue PRO</span>
       </div>
     </div>
   </footer>
-
-  <!-- LAUNCH LIST MODAL -->
-  <div class="overlay" id="listOverlay">
-    <div class="modal">
-      <div class="modal-top">
-        <strong>LiveCue PRO v2.5 — Launch List</strong>
-        <button class="x-btn" id="closeList">✕</button>
+  <div class="overlay" id="waitOverlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>LiveCue PRO v2.5 — Early Access</strong>
+        <button class="x-btn" id="closeWait">✕</button>
       </div>
-      <p style="color:var(--muted); font-size:0.9rem;" data-i18n="m_desc">Enter your email to get notified as soon as LiveCue PRO goes live on App Store and Google Play.</p>
-      <form class="input-row" id="waitForm">
+      <p style="color:var(--muted); font-size:0.9rem;" data-i18n="w_desc">Leave your email to receive an alert as soon as LiveCue PRO launches on App Store and Google Play.</p>
+      <form class="mail-form" id="waitForm">
         <input type="email" id="waitEmail" placeholder="you@band.com" required />
-        <button class="btn-primary" type="submit">Notify me</button>
+        <button class="btn-emerald" type="submit">Join</button>
       </form>
-      <p id="waitMsg" style="color:var(--emerald-light); font-size:0.84rem; margin-top:10px; display:none;"></p>
+      <p id="waitOk" style="color:var(--emerald-hi); font-size:0.84rem; margin-top:10px; display:none;"></p>
     </div>
   </div>
 
-  <!-- PRIVACY MODAL -->
   <div class="overlay" id="privOverlay">
-    <div class="modal">
-      <div class="modal-top">
-        <strong>Privacy Policy — LiveCue PRO</strong>
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>Privacy Policy &amp; Support — LiveCue PRO</strong>
         <button class="x-btn" id="closePriv">✕</button>
       </div>
-      <p style="color:var(--muted); font-size:0.88rem;" data-i18n="priv_txt">
-        LiveCue PRO operates 100% local-first. Setlists, lyrics, PDF scores, MIDI presets, stage plots, GigSplit logs, and Gear Vault entries remain exclusively on your device. No cloud servers are used and no personal data is collected. Contact: support@livecuepro.com
+      <p style="color:var(--muted); font-size:0.88rem;" data-i18n="priv_body">
+        LiveCue PRO stores all setlists, lyrics, PDF scores, MIDI presets, stage plots, GigSplit logs, and Gear Vault inventories locally on your device. No proprietary cloud servers are used and no personal data is collected. Support: support@livecuepro.com
       </p>
     </div>
   </div>
 
-  <!-- LIGHTBOX -->
   <div class="overlay" id="lbOverlay">
-    <img id="lbImg" class="lb-img" src="" alt="Preview" />
+    <img id="lbImg" class="lb-img" src="" alt="Full screen preview" />
   </div>
 
   <script>
-    const dict = {
+    const copy = {
       en: {
-        nav_rig: "Stage Rig", nav_ws: "Devices", nav_wf: "Workflow", nav_faq: "FAQ",
-        cta_list: "Join the launch list", cta_see: "See the live rig →", tag_off: "100% Offline-First",
-        hero_kicker: "RELEASE 2.5 • THE LIVE STAGE PERFORMANCE CONSOLE",
-        hero_h1: "LiveCue PRO — Run the whole show.",
-        hero_p: "Synced setlists, auto-scroll lyrics & chords, anchored PDF scores, automated MIDI Program Change, P2P band sync, and FOH stage plots—one focused instrument for live musicians on iPad, iPhone, and Android.",
-        s1_num: "01 / THE LIVE RIG", s1_title: "Everything visible. Nothing in the way.",
-        s1_lead: "LiveCue PRO turns charts, lyrics, MIDI rig switching, and stage communication into a single legible performance surface. Big targets. Clear state. Zero menu hunting mid-song.",
-        r1_h: "Built for the moment your hands are full.", r1_p: "Advance songs, trigger smooth auto-scroll, and fire MIDI Program Change & Bank Select automatically with Bluetooth pedals or on-screen stage controls.",
-        r2_h: "Twelve keys. One touch away.", r2_p: "Transpose chord charts instantly in both English (C, D, E) and Italian (Do, Re, Mi) notation without breaking line alignment.",
-        r3_h: "Know what happens next.", r3_p: "Connect every tablet on stage with a 4-character room code. Song jumps and flashing Live Cue banners sync in real time while preserving personal annotations.",
-        r4_h: "A real stage desk, right where you need it.", r4_p: "Build drag-and-drop Stage Plots with A4 PDF rider export, monitor sound levels with the dB meter, and keep the set on schedule with the curfew clock.",
-        s2_num: "02 / ONE SYSTEM • ALL SCREENS", s2_title: "The same confidence, from pocket to stage stand.",
-        s2_lead: "LiveCue PRO adapts the console to every display. Switch between live views below to inspect the full interface.",
-        t1: "01 / LIVE VIEW", t2: "02 / PDF SCORES", t3: "03 / STAGE PLOT", t4: "04 / INPUT LIST", t5: "05 / BAND SYNC", t6: "06 / UTILITIES",
-        d1_h: "Full multi-pane performance console.", d1_p: "Side-by-side setlist queue, high-contrast lyrics or PDF score, instant key transposition, and live band status always in view.",
-        d2_h: "Not a shrunk tablet. A focused handheld rig.", d2_p: "Oversized touch targets, instant pedal navigation, and quick access to tuner, metronome, and GigSplit payouts right from your pocket.",
-        s3_num: "03 / FROM PREP TO STAGE", s3_title: "Prepare deeply. Perform simply.",
-        s3_lead: "The organization happens before soundcheck. On stage, LiveCue PRO presents only the next song and the state of every cue.",
-        w1_h: "Program the song", w1_p: "Attach lyrics, chords, multi-page PDF charts, anchored freehand pen notes, tempo BPM, and MIDI Program Change presets inside each song.",
-        w2_h: "Assemble the set", w2_p: "Reorder setlists by drag-and-drop, generate the A4 Stage Plot PDF for the sound engineer, and back up the entire show in one JSON file.",
-        w3_h: "Run one live surface", w3_p: "Step through the show hands-free with Bluetooth pedals, sync every band tablet offline over P2P, and split the gig fee with GigSplit afterward.",
-        s4_num: "04 / COMPLETE TOOLKIT", s4_title: "Purpose-built details. Not feature clutter.",
-        c1_h: "Lyrics & Chord Engine", c1_p: "Fast import, smooth auto-scroll, per-song visual BPM click, and instant semitone transposition.",
-        c2_h: "PDF Scores & Staff Paper", c2_p: "Multi-page PDF viewer with page-anchored pen & highlighter annotations plus built-in blank manuscript paper.",
-        c3_h: "MIDI Hardware Automation", c3_p: "Send Program Change and Bank Select MSB/LSB automatically on song load, backed by a dedicated MIDI Panic button.",
-        c4_h: "P2P Live Band Sync", c4_p: "4-character room sync over local Wi-Fi or phone hotspot—zero internet required on stage.",
-        c5_h: "Stage Plot & Utilities", c5_p: "Drag-and-drop FOH rider builder, Tap-Tempo metronome, chromatic tuner, curfew timer, and dB meter.",
-        c6_h: "GigSplit & Gear Vault", c6_p: "Transparent gig payout calculator and full gear inventory with serial numbers, photos, and insurance PDF export.",
-        s5_num: "05 / FAQ", s5_title: "Questions before soundcheck.",
-        q1: "Does LiveCue PRO work without internet in underground clubs?", a1: "Yes. LiveCue PRO is 100% local-first: every song, PDF score, MIDI preset, stage plot, and payout log stays on your device. P2P Band Sync works over any local router or smartphone hotspot with zero internet access.",
-        q2: "Which Bluetooth pedals and MIDI devices are supported?", a2: "Standard Bluetooth page-turners (AirTurn, PageFlip, iRig BlueTurn, keyboard arrow pedals) and class-compliant CoreMIDI / Android MIDI interfaces for Program Change and Bank Select messages.",
-        q3: "Can I share my setlist and stage plot with bandmates or the sound engineer?", a3: "Yes. Export clean A4 PDF Stage Plots and Input Lists for FOH engineers, or share complete band archives in one click via JSON backup files.",
-        end_k: "YOUR NEXT GIG STARTS HERE", end_h: "Less setup. More presence.", end_p: "Join the launch list for LiveCue PRO v2.5 updates, early access, and App Store / Google Play availability.",
-        cta_sup: "Contact support", m_desc: "Enter your email to get notified as soon as LiveCue PRO goes live on App Store and Google Play.",
-        priv_txt: "LiveCue PRO operates 100% local-first. Setlists, lyrics, PDF scores, MIDI presets, stage plots, GigSplit logs, and Gear Vault entries remain exclusively on your device. No cloud servers are used and no personal data is collected. Contact: support@livecuepro.com"
+        nav_1: "Interface", nav_2: "Toolkit", nav_3: "Workflow", nav_4: "FAQ",
+        cta_notify: "Get Launch Access", cta_explore: "Explore v2.5 Features →",
+        badge: "RELEASE 2.5 • iOS, iPadOS & ANDROID",
+        hero_h1: "Your entire live show, one tap away on stage.",
+        hero_p: "Synced setlists, auto-scroll lyrics & chords, anchored PDF scores, automated MIDI Program Change, P2P band sync, and FOH stage plots—engineered to run 100% offline.",
+        tr_1: "100% Local-First", tr_2: "MIDI Program Change", tr_3: "P2P Stage Sync", tr_4: "Bluetooth Pedal Ready",
+        m1: "Live Setlist", m2: "PDF Scores & Pen", m3: "Stage Plot", m4: "Input List", m5: "P2P Band Sync", m6: "Stage Utilities",
+        zoom_txt: "Click screen to expand",
+        tk_tag: "COMPLETE STAGE TOOLKIT", tk_h2: "Six dedicated modules. Zero cloud dependency.",
+        tk_p: "Every tool you rely on during soundcheck, performance, and load-out lives inside one fast, dark-stage interface.",
+        b1_tag: "NEW IN V2.5 • MIDI + LYRICS", b1_h: "Setlists, Auto-Scroll Lyrics & MIDI Automation",
+        b1_p: "Import lyrics and chords, transpose keys by semitones (EN & IT notation), run per-song visual BPM click, and send MIDI Program Change & Bank Select MSB/LSB automatically on song load—complete with a dedicated MIDI Panic control.",
+        b2_tag: "ANCHORED ANNOTATIONS", b2_h: "PDF Scores & Built-In Staff Paper",
+        b2_p: "Open multi-page PDF charts in instant scroll mode, mark dynamics with pen and highlighter strokes locked to the page, or sketch quick parts on integrated manuscript paper.",
+        b3_tag: "REAL-TIME SYNC", b3_h: "P2P Live Band Sync",
+        b3_p: "Pair every tablet on stage using a 4-character room code. Song transitions and flashing Live Cue alerts sync instantaneously while keeping each player's private notes intact.",
+        b4_tag: "FOH READY", b4_h: "Stage Plot & Input List",
+        b4_p: "Arrange your visual stage map by drag-and-drop, configure mixer patch channels and Aux sends, and export a clean A4 PDF technical rider for the sound engineer.",
+        b5_tag: "UTILITIES + ADMIN", b5_h: "Stage Utilities, GigSplit & Gear Vault",
+        b5_p: "Tap-Tempo metronome, chromatic tuner, venue curfew countdown, dB meter, transparent gig payout splits, and serialized instrument inventory.",
+        wf_tag: "FROM REHEARSAL TO ENCORE", wf_h2: "Built for fast soundchecks and dark stages.",
+        w1_h: "Prepare your charts & MIDI", w1_p: "Store lyrics, PDF scores, pen markings, tempo BPM, and MIDI patch changes inside each song on your tablet or phone.",
+        w2_h: "Sync the band & brief FOH", w2_p: "Share the A4 Stage Plot PDF with the sound engineer and link your bandmates' tablets offline over local Wi-Fi or hotspot.",
+        w3_h: "Play hands-free & settle up", w3_p: "Turn pages with Bluetooth pedals during the set, then calculate expenses and band member payouts in seconds with GigSplit.",
+        off_tag: "100% OFFLINE ARCHITECTURE", off_h2: "Basement club with zero signal? No problem.",
+        off_p: "Every song, PDF score, MIDI preset, stage plot, and payout record is stored locally on your device. No login walls, no spinning loaders when venue Wi-Fi drops.",
+        hw1_t: "Bluetooth & MIDI Controllers", hw1_d: "AirTurn, PageFlip, iRig BlueTurn, keyboard pedals & standard MIDI interfaces",
+        hw2_t: "1-Click JSON Archive Backup", hw2_d: "Export and restore full band libraries across iOS and Android devices",
+        faq_h2: "Common questions before showtime.",
+        q1: "Do I need an internet connection to use P2P Band Sync?", a1: "No. P2P Band Sync communicates over any local venue router or a simple smartphone hotspot with zero internet access required.",
+        q2: "Can each musician keep personal notes on synced songs?", a2: "Yes. When the band leader switches songs or sends a Live Cue alert, each tablet jumps to the right song while keeping personal chord transpositions and PDF pen markings intact.",
+        q3: "Which devices are supported?", a3: "LiveCue PRO is built natively for iPad, iPhone, and Android tablets and smartphones.",
+        cta_h2: "Ready for your next gig.", cta_p: "Launching soon on App Store and Google Play. Join the early access list to get notified first.",
+        cta_mail: "Contact Support", ft_tag: "Built for working bands, musicians, and sound engineers.",
+        w_desc: "Leave your email to receive an alert as soon as LiveCue PRO launches on App Store and Google Play.",
+        priv_body: "LiveCue PRO stores all setlists, lyrics, PDF scores, MIDI presets, stage plots, GigSplit logs, and Gear Vault inventories locally on your device. No proprietary cloud servers are used and no personal data is collected. Support: support@livecuepro.com"
       },
       it: {
-        nav_rig: "Console Palco", nav_ws: "Dispositivi", nav_wf: "Flusso", nav_faq: "FAQ",
-        cta_list: "Iscriviti al lancio", cta_see: "Esplora la console →", tag_off: "100% Offline-First",
-        hero_kicker: "RELEASE 2.5 • CONSOLE LIVE DA PALCO",
-        hero_h1: "LiveCue PRO — Gestisci l'intero concerto.",
-        hero_p: "Setlist sincronizzate, testi e accordi con auto-scroll, partiture PDF annotate, automazione MIDI Program Change, sync band P2P e stage plot FOH—un unico strumento per iPad, iPhone e Android.",
-        s1_num: "01 / CONSOLE DA PALCO", s1_title: "Tutto visibile. Nulla che intralcia.",
-        s1_lead: "LiveCue PRO trasforma spartiti, testi, cambi preset MIDI e comunicazione sul palco in un'unica superficie leggibile. Controlli grandi. Stato chiaro. Zero menu da cercare mentre suoni.",
-        r1_h: "Costruita per quando hai le mani occupate.", r1_p: "Avanza nei brani, attiva l'auto-scroll fluido e invia automaticamente MIDI Program Change e Bank Select con pedaliere Bluetooth o controlli touch da palco.",
-        r2_h: "Dodici tonalità. A un tocco di distanza.", r2_p: "Trasponi gli accordi all'istante sia in notazione inglese (C, D, E) che italiana (Do, Re, Mi) senza perdere l'allineamento sul testo.",
-        r3_h: "Sai sempre cosa succede dopo.", r3_p: "Collega ogni tablet sul palco con un codice stanza a 4 caratteri. Cambi brano e avvisi visivi Live Cue si sincronizzano in tempo reale mantenendo le note personali.",
-        r4_h: "Una regia da palco, proprio dove serve.", r4_p: "Crea Stage Plot drag & drop con export PDF A4 per il fonico, controlla i volumi con il fonometro dB e rispetta gli orari con il timer coprifuoco.",
-        s2_num: "02 / UN SISTEMA • TUTTI GLI SCHERMI", s2_title: "La stessa sicurezza, dalla tasca all'asta del microfono.",
-        s2_lead: "LiveCue PRO adatta la console a ogni schermo. Seleziona le viste qui sotto per esplorare l'interfaccia completa.",
-        t1: "01 / VISTA LIVE", t2: "02 / PARTITURE PDF", t3: "03 / STAGE PLOT", t4: "04 / INPUT LIST", t5: "05 / SYNC BAND", t6: "06 / UTILITY",
-        d1_h: "Console multi-pannello per iPad e Tablet Android.", d1_p: "Scaletta affiancata a testi ad alto contrasto o partiture PDF, trasposizione istantanea e stato della band sempre sotto controllo.",
-        d2_h: "Non un tablet rimpicciolito. Un rig tascabile.", d2_p: "Tasti grandi, navigazione rapida a pedale e accesso immediato ad accordatore, metronomo e divisione cachet GigSplit.",
-        s3_num: "03 / DALLA PREPARAZIONE AL PALCO", s3_title: "Prepara a fondo. Suona con semplicità.",
-        s3_lead: "Tutto il lavoro si fa prima del soundcheck. Sul palco, LiveCue PRO mostra solo il prossimo brano e lo stato di ogni segnale.",
-        w1_h: "Programma il brano", w1_p: "Associa testi, accordi, PDF multipagina, annotazioni a penna ancorate al foglio, BPM e preset MIDI Program Change dentro ogni singolo brano.",
-        w2_h: "Assembla la scaletta", w2_p: "Riordina la setlist con drag-and-drop, genera la scheda tecnica PDF A4 per il fonico e salva l'intero spettacolo in un backup JSON.",
-        w3_h: "Controlla tutto dal vivo", w3_p: "Scorri lo show a mani libere con pedali Bluetooth, sincronizza i tablet della band offline via P2P e dividi i compensi con GigSplit.",
-        s4_num: "04 / STRUMENTI INTEGRATI", s4_title: "Dettagli pensati per il palco. Zero funzioni superflue.",
-        c1_h: "Motore Testi & Accordi", c1_p: "Importazione rapida, auto-scroll fluido, click visivo BPM per brano e trasposizione istantanea per semitoni.",
-        c2_h: "Partiture PDF & Pentagramma", c2_p: "Lettore PDF multipagina con penna ed evidenziatore ancorati alla pagina più foglio pentagrammato integrato.",
-        c3_h: "Automazione Hardware MIDI", c3_p: "Invio automatico di Program Change e Bank Select MSB/LSB al cambio brano, con pulsante MIDI Panic dedicato.",
-        c4_h: "Sync Live Band P2P", c4_p: "Sincronizzazione con codice a 4 caratteri su Wi-Fi locale o hotspot smartphone—zero internet richiesto sul palco.",
-        c5_h: "Stage Plot & Utility", c5_p: "Pianta palco FOH drag-and-drop, metronomo Tap-Tempo, accordatore cromatico, timer coprifuoco e fonometro dB.",
-        c6_h: "GigSplit & Gear Vault", c6_p: "Calcolo trasparente dei cachet e inventario strumentazione con matricole, foto e report PDF assicurativo.",
-        s5_num: "05 / FAQ", s5_title: "Domande prima del soundcheck.",
-        q1: "LiveCue PRO funziona senza internet nei club sotterranei?", a1: "Sì. LiveCue PRO è 100% local-first: brani, PDF, preset MIDI, stage plot e rendiconti restano sul dispositivo. Il Sync Band P2P funziona su rete locale o hotspot senza bisogno di internet.",
-        q2: "Quali pedali Bluetooth e dispositivi MIDI sono supportati?", a2: "Pedaliere standard Bluetooth (AirTurn, PageFlip, iRig BlueTurn, frecce tastiera) e interfacce CoreMIDI / Android MIDI per messaggi Program Change e Bank Select.",
-        q3: "Posso condividere scaletta e stage plot con la band o il fonico?", a3: "Sì. Esporta Stage Plot e Input List in PDF A4 impaginati per il fonico, oppure condividi l'intero archivio della band con un file JSON in 1 click.",
-        end_k: "IL TUO PROSSIMO LIVE INIZIA QUI", end_h: "Meno setup. Più presenza sul palco.", end_p: "Iscriviti alla lista di lancio per aggiornamenti su LiveCue PRO v2.5, accesso anticipato e uscita su App Store e Google Play.",
-        cta_sup: "Contatta il supporto", m_desc: "Inserisci la tua email per ricevere un avviso appena LiveCue PRO sarà disponibile su App Store e Google Play.",
-        priv_txt: "LiveCue PRO opera al 100% in modalità local-first. Setlist, testi, partiture PDF, preset MIDI, stage plot, rendiconti GigSplit e schede Gear Vault restano unicamente sul dispositivo. Non usiamo server cloud né raccogliamo dati personali. Contatti: support@livecuepro.com"
+        nav_1: "Interfaccia", nav_2: "Strumenti", nav_3: "Flusso", nav_4: "FAQ",
+        cta_notify: "Accesso al Lancio", cta_explore: "Scopri le novità v2.5 →",
+        badge: "RELEASE 2.5 • iOS, iPadOS & ANDROID",
+        hero_h1: "L'intero concerto dal vivo, a un tocco sul palco.",
+        hero_p: "Setlist sincronizzate, testi e accordi con auto-scroll, partiture PDF annotate, automazione MIDI Program Change, sync band P2P e stage plot FOH—progettata per operare al 100% offline.",
+        tr_1: "100% Local-First", tr_2: "MIDI Program Change", tr_3: "Sync Palco P2P", tr_4: "Pedaliere Bluetooth",
+        m1: "Setlist Live", m2: "Partiture PDF & Penna", m3: "Stage Plot", m4: "Input List", m5: "Sync Band P2P", m6: "Utility da Palco",
+        zoom_txt: "Clicca sullo schermo per ingrandire",
+        tk_tag: "SUITE COMPLETA DA PALCO", tk_h2: "Sei moduli dedicati. Zero dipendenza dal cloud.",
+        tk_p: "Ogni strumento utile durante soundcheck, concerto e smontaggio è racchiuso in un'unica interfaccia veloce pensata per palchi bui.",
+        b1_tag: "NOVITÀ V2.5 • MIDI + TESTI", b1_h: "Setlist, Auto-Scroll Testi & Automazione MIDI",
+        b1_p: "Importa testi e accordi, trasponi tonalità per semitoni (notazione EN e IT), usa il click visivo BPM per singolo brano e invia automaticamente MIDI Program Change e Bank Select MSB/LSB al cambio brano—con pulsante MIDI Panic dedicato.",
+        b2_tag: "ANNOTAZIONI ANCORATE", b2_h: "Partiture PDF & Pentagramma Integrato",
+        b2_p: "Apri PDF multipagina in scorrimento immediato, segna dinamiche con penna ed evidenziatore ancorati alla pagina oppure scrivi appunti musicali sul pentagramma integrato.",
+        b3_tag: "SYNC IN TEMPO REALE", b3_h: "P2P Live Band Sync",
+        b3_p: "Collega ogni tablet sul palco con un codice stanza a 4 caratteri. Cambi brano e avvisi visivi Live Cue si sincronizzano all'istante mantenendo intatte le note personali.",
+        b4_tag: "PRONTO PER IL FONICO", b4_h: "Stage Plot & Input List",
+        b4_p: "Componi la pianta palco drag-and-drop, imposta canali mixer e mandate monitor Aux ed esporta una scheda tecnica PDF A4 impaginata per il fonico.",
+        b5_tag: "UTILITY + GESTIONE", b5_h: "Utility da Palco, GigSplit & Gear Vault",
+        b5_p: "Metronomo Tap-Tempo, accordatore cromatico, timer coprifuoco, fonometro dB, ripartizione trasparente dei cachet e inventario strumenti con matricole.",
+        wf_tag: "DALLE PROVE AL BIS", wf_h2: "Pensata per soundcheck rapidi e palchi bui.",
+        w1_h: "Prepara spartiti e preset MIDI", w1_p: "Salva testi, partiture PDF, annotazioni a penna, BPM e cambi patch MIDI dentro ogni brano sul tuo tablet o smartphone.",
+        w2_h: "Sincronizza la band e informa il fonico", w2_p: "Invia lo Stage Plot PDF A4 al tecnico del suono e collega offline i tablet della band tramite Wi-Fi locale o hotspot.",
+        w3_h: "Suona a mani libere e dividi i cachet", w3_p: "Scorri le pagine con pedaliere Bluetooth durante il live, poi calcola spese e compensi dei musicisti in pochi secondi con GigSplit.",
+        off_tag: "ARCHITETTURA 100% OFFLINE", off_h2: "Club sotterraneo senza campo? Nessun problema.",
+        off_p: "Ogni brano, partitura PDF, preset MIDI, stage plot e rendiconto resta salvato localmente sul dispositivo. Nessun login obbligatorio né blocchi se cade il Wi-Fi nel locale.",
+        hw1_t: "Controller Bluetooth & MIDI", hw1_d: "AirTurn, PageFlip, iRig BlueTurn, pedali tastiera e interfacce MIDI standard",
+        hw2_t: "Backup Completo JSON in 1 Click", hw2_d: "Esporta e ripristina interi archivi della band tra dispositivi iOS e Android",
+        faq_h2: "Domande frequenti prima di salire sul palco.",
+        q1: "Serve internet per usare P2P Band Sync?", a1: "No. P2P Band Sync comunica tramite qualsiasi router locale o un semplice hotspot smartphone senza bisogno di connessione internet.",
+        q2: "Ogni musicista può mantenere le proprie note sui brani sincronizzati?", a2: "Sì. Quando il band leader cambia brano o invia un avviso Live Cue, tutti i tablet seguono la scaletta mantenendo trasposizioni e annotazioni PDF personali.",
+        q3: "Quali dispositivi sono supportati?", a3: "LiveCue PRO è sviluppata nativamente per iPad, iPhone, tablet e smartphone Android.",
+        cta_h2: "Pronta per il tuo prossimo concerto.", cta_p: "In arrivo su App Store e Google Play. Iscriviti alla lista early access per ricevere subito l'avviso di uscita.",
+        cta_mail: "Contatta il Supporto", ft_tag: "Progettata per live band, musicisti e tecnici del suono.",
+        w_desc: "Lascia la tua email per ricevere un avviso appena LiveCue PRO sarà disponibile su App Store e Google Play.",
+        priv_body: "LiveCue PRO salva setlist, testi, partiture PDF, preset MIDI, stage plot, rendiconti GigSplit e schede Gear Vault localmente sul dispositivo. Non utilizziamo server cloud proprietari né raccogliamo dati personali. Supporto: support@livecuepro.com"
       }
     };
     let lang = "en";
@@ -567,47 +452,36 @@
       langBtn.textContent = lang === "en" ? "🌐 IT" : "🌐 EN";
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const k = el.getAttribute("data-i18n");
-        if (dict[lang][k]) el.textContent = dict[lang][k];
+        if (copy[lang][k]) el.textContent = copy[lang][k];
       });
     });
 
-    const keyReadout = document.getElementById("keyReadout");
-    document.querySelectorAll("#keyGrid .key-pad").forEach((pad) => {
-      pad.addEventListener("click", () => {
-        document.querySelectorAll("#keyGrid .key-pad").forEach((p) => p.classList.remove("sel"));
-        pad.classList.add("sel");
-        keyReadout.textContent = "KEY: " + pad.textContent + " MAJOR";
-      });
-    });
-
-    const wsImg = document.getElementById("wsImg");
-    document.querySelectorAll("#wsTabs .ws-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll("#wsTabs .ws-tab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        wsImg.src = tab.getAttribute("data-img");
+    const previewImg = document.getElementById("previewImg");
+    document.querySelectorAll("#modPills .mod-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#modPills .mod-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        previewImg.src = btn.getAttribute("data-img");
       });
     });
 
     const lbOverlay = document.getElementById("lbOverlay");
     const lbImg = document.getElementById("lbImg");
-    [document.getElementById("heroImg"), document.getElementById("wsScreen")].forEach((el) => {
-      el.addEventListener("click", () => {
-        lbImg.src = el.tagName === "IMG" ? el.src : wsImg.src;
-        lbOverlay.classList.add("open");
-      });
+    document.getElementById("viewport").addEventListener("click", () => {
+      lbImg.src = previewImg.src;
+      lbOverlay.classList.add("open");
     });
     lbOverlay.addEventListener("click", () => lbOverlay.classList.remove("open"));
 
-    const listOverlay = document.getElementById("listOverlay");
-    document.querySelectorAll(".open-list").forEach((b) => b.addEventListener("click", () => listOverlay.classList.add("open")));
-    document.getElementById("closeList").addEventListener("click", () => listOverlay.classList.remove("open"));
-    listOverlay.addEventListener("click", (e) => { if (e.target === listOverlay) listOverlay.classList.remove("open"); });
+    const waitOverlay = document.getElementById("waitOverlay");
+    document.querySelectorAll(".open-waitlist").forEach((b) => b.addEventListener("click", () => waitOverlay.classList.add("open")));
+    document.getElementById("closeWait").addEventListener("click", () => waitOverlay.classList.remove("open"));
+    waitOverlay.addEventListener("click", (e) => { if (e.target === waitOverlay) waitOverlay.classList.remove("open"); });
     document.getElementById("waitForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const msg = document.getElementById("waitMsg");
-      msg.style.display = "block";
-      msg.textContent = lang === "en" ? "✓ You're on the LiveCue PRO v2.5 launch list!" : "✓ Sei nella lista di lancio di LiveCue PRO v2.5!";
+      const ok = document.getElementById("waitOk");
+      ok.style.display = "block";
+      ok.textContent = lang === "en" ? "✓ Added! We'll notify you on launch day." : "✓ Iscritto! Ti avviseremo il giorno del lancio.";
       document.getElementById("waitEmail").value = "";
     });
 
