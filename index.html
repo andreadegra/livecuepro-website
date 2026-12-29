@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LiveCue PRO — Stage &amp; Band Management Suite</title>
-  <meta name="description" content="Setlist sincronizzate, testi e accordi con auto-scroll, partiture PDF annotate, MIDI Program Change, Stage Plot FOH, GigSplit e Gear Vault. 100% offline." />
+  <title>LiveCue PRO — All-in-One Stage &amp; Band Management App</title>
+  <meta name="description" content="Synced setlists, auto-scroll lyrics & chords, PDF score annotations, automated MIDI Program Change, sound engineer stage plots, and gig payout splits. Built to work 100% offline." />
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
   <style>
@@ -48,17 +48,12 @@
       text-decoration: none;
     }
 
-    .pro-accent {
-      color: var(--emerald);
-    }
-
     .container {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
-
     /* Header */
     header {
       position: sticky;
@@ -128,8 +123,8 @@
     }
 
     .lang-btn:hover {
-      border-color: var(--emerald);
-      color: var(--emerald-light);
+      border-color: var(--amber);
+      color: var(--amber);
     }
 
     .nav-cta {
@@ -157,14 +152,14 @@
       align-items: center;
       gap: 8px;
       background: var(--card);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border: 1px solid var(--border-strong);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--emerald-light);
+      color: var(--amber);
       margin-bottom: 22px;
     }
 
@@ -247,7 +242,6 @@
       color: var(--emerald);
       margin-right: 4px;
     }
-
     /* Sections */
     section {
       padding: 64px 0;
@@ -266,7 +260,7 @@
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--emerald-light);
+      color: var(--amber);
       margin-bottom: 8px;
     }
 
@@ -310,9 +304,9 @@
     }
 
     .tab-btn.active {
-      background: var(--emerald);
-      color: #052e16;
-      border-color: var(--emerald);
+      background: var(--amber);
+      color: #09090b;
+      border-color: var(--amber);
       font-weight: 800;
     }
 
@@ -387,7 +381,7 @@
     }
 
     .card:hover {
-      border-color: rgba(16, 185, 129, 0.45);
+      border-color: rgba(252, 211, 77, 0.35);
       transform: translateY(-2px);
     }
 
@@ -408,7 +402,6 @@
       color: var(--muted);
       line-height: 1.55;
     }
-
     /* Stage Ready Box */
     .stage-box {
       background: var(--card);
@@ -448,7 +441,7 @@
     .pill strong {
       display: block;
       font-size: 0.9rem;
-      color: var(--emerald-light);
+      color: var(--amber);
       margin-bottom: 2px;
     }
 
@@ -579,7 +572,7 @@
     }
 
     .modal-box h4 {
-      color: var(--emerald-light);
+      color: var(--amber);
       font-size: 0.92rem;
       margin: 14px 0 6px;
     }
@@ -601,25 +594,24 @@
     }
   </style>
 </head>
-
 <body>
   <header>
     <div class="container nav-bar">
       <a href="#" class="brand">
         <img src="logo.png" alt="LiveCue PRO" />
-        <span>LiveCue <span class="pro-accent">PRO</span></span>
+        <span>LiveCue PRO</span>
       </a>
 
       <nav class="nav-links">
-        <a href="#preview" data-i18n="nav_preview">Anteprima App</a>
-        <a href="#features" data-i18n="nav_features">Funzioni</a>
-        <a href="#stage" data-i18n="nav_stage">Affidabilità Palco</a>
+        <a href="#preview" data-i18n="nav_preview">App Preview</a>
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#stage" data-i18n="nav_stage">Stage Ready</a>
         <a href="#download" data-i18n="nav_download">Download</a>
       </nav>
 
       <div class="nav-actions">
-        <button id="langBtn" class="lang-btn" type="button">🌐 EN</button>
-        <a href="#download" class="nav-cta" data-i18n="nav_cta">Ottieni l'App →</a>
+        <button id="langBtn" class="lang-btn" type="button">🌐 IT</button>
+        <a href="#download" class="nav-cta" data-i18n="nav_cta">Get the App →</a>
       </div>
     </div>
   </header>
@@ -630,17 +622,17 @@
       <div class="container">
         <div class="badge" data-i18n="hero_badge">✨ RELEASE 2.5 • iOS &amp; ANDROID</div>
 
-        <h1 data-i18n-html="hero_title">LiveCue <span class="pro-accent">PRO</span>: gestisci l'intero spettacolo dal vivo da un'unica app pronta per il palco.</h1>
+        <h1 data-i18n="hero_title">Run Your Entire Live Show From One Stage-Ready App.</h1>
 
         <p class="lead" data-i18n="hero_sub">
-          Setlist sincronizzate, testi e accordi con auto-scroll, partiture PDF con annotazioni vettoriali, automazione MIDI Program Change, schede tecniche per il fonico e ripartizione cachet. Progettata per operare al 100% offline.
+          Synced setlists, auto-scroll lyrics &amp; chords, PDF score annotations, automated MIDI Program Change, sound engineer stage plots, and gig payout splits. Built to work 100% offline.
         </p>
 
         <div class="store-row">
           <a href="#download" class="store-btn">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.11 1.85-.98 2.96 1.07.08 2.13-.53 2.8-1.34z"/></svg>
             <div>
-              <small data-i18n="store_soon">In arrivo su</small>
+              <small data-i18n="store_soon">Coming to</small>
               <strong>App Store</strong>
             </div>
           </a>
@@ -648,7 +640,7 @@
           <a href="#download" class="store-btn">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
             <div>
-              <small data-i18n="store_soon">In arrivo su</small>
+              <small data-i18n="store_soon">Coming to</small>
               <strong>Google Play</strong>
             </div>
           </a>
@@ -657,8 +649,8 @@
         <div class="checks">
           <span><strong>✓</strong> <span data-i18n="chk_1">100% Offline-First</span></span>
           <span><strong>✓</strong> <span data-i18n="chk_2">MIDI Program Change</span></span>
-          <span><strong>✓</strong> <span data-i18n="chk_3">Sync Palco P2P</span></span>
-          <span><strong>✓</strong> <span data-i18n="chk_4">Zero Vincoli Cloud</span></span>
+          <span><strong>✓</strong> <span data-i18n="chk_3">P2P Live Band Sync</span></span>
+          <span><strong>✓</strong> <span data-i18n="chk_4">Zero Cloud Lock-In</span></span>
         </div>
       </div>
     </section>
@@ -667,18 +659,18 @@
     <section id="preview">
       <div class="container">
         <div class="sec-head">
-          <span class="eyebrow" data-i18n="show_eye">VETRINA INTERATTIVA</span>
-          <h2 data-i18n="show_title">Progettata per palchi bui e soundcheck rapidi.</h2>
-          <p data-i18n="show_sub">Seleziona un modulo per esplorare l'interfaccia operativa di LiveCue PRO su tablet e smartphone.</p>
+          <span class="eyebrow" data-i18n="show_eye">INTERACTIVE APP SHOWCASE</span>
+          <h2 data-i18n="show_title">Designed for dark stages and fast soundchecks.</h2>
+          <p data-i18n="show_sub">Switch between modules to preview how LiveCue PRO operates on tablets and phones.</p>
         </div>
 
         <div class="tabs" id="tabs">
-          <button class="tab-btn active" data-img="screenshots/live-view.png" data-cap="LiveCue PRO — Live Performance View v2.5" data-i18n="tab_1">1. Setlist &amp; Testi Live</button>
-          <button class="tab-btn" data-img="screenshots/pdf-score.png" data-cap="LiveCue PRO — Partiture PDF & Annotazioni v2.5" data-i18n="tab_2">2. Partiture PDF &amp; Penna</button>
-          <button class="tab-btn" data-img="screenshots/stage-plot.png" data-cap="LiveCue PRO — Stage Plot Interattivo v2.5" data-i18n="tab_3">3. Stage Plot</button>
-          <button class="tab-btn" data-img="screenshots/stage-plot-2.png" data-cap="LiveCue PRO — Channel Input List & Aux v2.5" data-i18n="tab_4">4. Canali &amp; Input List</button>
-          <button class="tab-btn" data-img="screenshots/band-sync.png" data-cap="LiveCue PRO — P2P Live Band Sync v2.5" data-i18n="tab_5">5. Sync Live Band</button>
-          <button class="tab-btn" data-img="screenshots/uility.png" data-cap="LiveCue PRO — Suite Utility da Palco v2.5" data-i18n="tab_6">6. Utility da Palco</button>
+          <button class="tab-btn active" data-img="screenshots/live-view.png" data-cap="LiveCue PRO — Live Performance View v2.5" data-i18n="tab_1">1. Setlist &amp; Live Lyrics</button>
+          <button class="tab-btn" data-img="screenshots/pdf-score.png" data-cap="LiveCue PRO — PDF Scores & Freehand Pen v2.5" data-i18n="tab_2">2. PDF Scores &amp; Pen</button>
+          <button class="tab-btn" data-img="screenshots/stage-plot.png" data-cap="LiveCue PRO — Interactive Stage Plot v2.5" data-i18n="tab_3">3. Stage Plot</button>
+          <button class="tab-btn" data-img="screenshots/stage-plot-2.png" data-cap="LiveCue PRO — Channel & Input List v2.5" data-i18n="tab_4">4. Channel &amp; Input List</button>
+          <button class="tab-btn" data-img="screenshots/band-sync.png" data-cap="LiveCue PRO — P2P Live Band Sync v2.5" data-i18n="tab_5">5. Live Band Sync</button>
+          <button class="tab-btn" data-img="screenshots/uility.png" data-cap="LiveCue PRO — Stage Utility Suite v2.5" data-i18n="tab_6">6. Stage Utilities</button>
         </div>
 
         <div class="preview-box">
@@ -693,50 +685,49 @@
         </div>
       </div>
     </section>
-
     <!-- FEATURES -->
     <section id="features">
       <div class="container">
         <div class="sec-head">
-          <span class="eyebrow" data-i18n="feat_eye">TUTTO IN UN UNICO AMBIENTE</span>
-          <h2 data-i18n="feat_title">Sei strumenti professionali pensati per chi lavora dal vivo.</h2>
+          <span class="eyebrow" data-i18n="feat_eye">EVERYTHING IN ONE PLACE</span>
+          <h2 data-i18n="feat_title">Six professional tools built for working bands.</h2>
         </div>
 
         <div class="grid-6">
           <article class="card">
             <div class="card-ico">♪</div>
-            <h3 data-i18n="f1_t">Setlist, Testi Live &amp; MIDI</h3>
-            <p data-i18n="f1_d">Importazione rapida di testi e accordi, trasposizione istantanea per semitoni (EN e IT), auto-scroll fluido, click visivo BPM e invio automatico di Program Change e Bank Select MIDI con comando Panic.</p>
+            <h3 data-i18n="f1_t">Setlists, Live Lyrics &amp; MIDI</h3>
+            <p data-i18n="f1_d">Import lyrics &amp; chords, transpose keys by semitones (EN &amp; IT), run per-song BPM visual click, smooth auto-scroll, and automated MIDI Program Change &amp; Bank Select with Panic control.</p>
           </article>
 
           <article class="card">
             <div class="card-ico">📄</div>
-            <h3 data-i18n="f2_t">Partiture PDF &amp; Annotazioni</h3>
-            <p data-i18n="f2_d">Carica PDF multipagina o foto spartito con scorrimento immediato, oppure annota diteggiature e dinamiche a mano libera con penna ed evidenziatore ancorati al foglio, oltre al pentagramma integrato.</p>
+            <h3 data-i18n="f2_t">PDF Scores &amp; Freehand Pen</h3>
+            <p data-i18n="f2_d">Load multi-page PDFs or sheet photos in instant scroll mode, or mark fingerings and dynamics directly with pen &amp; highlighter anchored to the page, plus built-in staff paper.</p>
           </article>
 
           <article class="card">
             <div class="card-ico">📡</div>
             <h3 data-i18n="f3_t">P2P Live Band Sync</h3>
-            <p data-i18n="f3_d">Collega tutti i tablet sul palco tramite codice stanza a 4 caratteri. Cambi brano e avvisi visivi Live Cue si sincronizzano in tempo reale mantenendo intatte le note personali di ciascun musicista.</p>
+            <p data-i18n="f3_d">Link every tablet on stage with a 4-character room code. Song changes and flashing Live Cue alerts sync in real time while preserving each musician's personal notes.</p>
           </article>
 
           <article class="card">
             <div class="card-ico">🎛</div>
             <h3 data-i18n="f4_t">Stage Plot &amp; Input List</h3>
-            <p data-i18n="f4_d">Pianta palco visiva drag &amp; drop, tabella canali mixer FOH, mandate monitor Aux ed esportazione di schede tecniche PDF in formato A4 impaginate per il fonico.</p>
+            <p data-i18n="f4_d">Visual drag &amp; drop stage layout, mixer channel patch list, Aux monitor sends, and clean A4 PDF technical rider export formatted for sound engineers.</p>
           </article>
 
           <article class="card">
             <div class="card-ico">🛠</div>
-            <h3 data-i18n="f5_t">Suite Utility da Palco</h3>
-            <p data-i18n="f5_d">Metronomo di precisione Tap-Tempo, accordatore cromatico microfonico, timer coprifuoco ad alta visibilità e fonometro dB per il monitoraggio dei livelli sonori.</p>
+            <h3 data-i18n="f5_t">Stage Utility Suite</h3>
+            <p data-i18n="f5_d">Precision Tap-Tempo metronome, chromatic mic tuner, high-visibility venue curfew countdown clock, and live dB sound level meter.</p>
           </article>
 
           <article class="card">
             <div class="card-ico">💰</div>
             <h3 data-i18n="f6_t">GigSplit &amp; Gear Vault</h3>
-            <p data-i18n="f6_d">Ripartizione chiara dei cachet al netto di spese e cassa band, affiancata all'inventario strumentazione con numeri di serie, foto matricole, checklist carico e report assicurativi.</p>
+            <p data-i18n="f6_d">Split gig fees transparently after expenses &amp; band fund, and store instrument serial numbers, photos, load-out checklists, and theft insurance reports.</p>
           </article>
         </div>
       </div>
@@ -747,21 +738,21 @@
       <div class="container">
         <div class="stage-box">
           <div>
-            <span class="eyebrow" data-i18n="st_eye">PROGETTATA PER I LIVE REALI</span>
-            <h2 data-i18n="st_t">Nessun Wi-Fi nel club sotterraneo? Nessun problema.</h2>
+            <span class="eyebrow" data-i18n="st_eye">ENGINEERED FOR REAL GIGS</span>
+            <h2 data-i18n="st_t">No Wi-Fi in the basement venue? Zero problem.</h2>
             <p data-i18n="st_d">
-              A differenza delle app esclusivamente cloud che si bloccano quando cade il segnale nel locale, LiveCue PRO archivia ogni brano, partitura PDF, preset MIDI, stage plot e rendiconto direttamente sul dispositivo. Per la sincronizzazione tra band basta un hotspot telefonico o la rete locale in pochi secondi.
+              Unlike cloud-only apps that freeze when venue signal drops, LiveCue PRO stores every song, PDF chart, MIDI preset, stage plot, and payout log locally on your device. Need stage sync? Connect via any phone hotspot or venue Wi-Fi in seconds.
             </p>
           </div>
 
           <div class="stage-pills">
             <div class="pill">
-              <strong data-i18n="p1_t">Pedaliere Bluetooth &amp; MIDI</strong>
-              <span data-i18n="p1_d">AirTurn, PageFlip, iRig, frecce tastiera e controller MIDI standard</span>
+              <strong data-i18n="p1_t">Bluetooth &amp; MIDI Pedals</strong>
+              <span data-i18n="p1_d">AirTurn, PageFlip, iRig, keyboard arrows &amp; standard MIDI controllers</span>
             </div>
             <div class="pill">
-              <strong data-i18n="p2_t">Backup JSON in 1 Click</strong>
-              <span data-i18n="p2_d">Trasferisci e condividi l'intero archivio della band tra dispositivi</span>
+              <strong data-i18n="p2_t">1-Click JSON Backup</strong>
+              <span data-i18n="p2_d">Transfer full band archives across devices</span>
             </div>
           </div>
         </div>
@@ -773,14 +764,14 @@
       <div class="container">
         <div class="cta-box">
           <img src="logo.png" alt="LiveCue PRO" />
-          <h3 data-i18n-html="cta_t">Sali sul palco con LiveCue <span class="pro-accent">PRO</span></h3>
-          <p data-i18n="cta_d">Sviluppata nativamente per iPad, iPhone, tablet e smartphone Android. Disponibile a breve su App Store e Google Play.</p>
+          <h3 data-i18n="cta_t">Take the stage with LiveCue PRO</h3>
+          <p data-i18n="cta_d">Built natively for iPad, iPhone, and Android tablets &amp; phones. Launching soon on App Store and Google Play.</p>
 
           <div class="store-row" style="margin-bottom: 0;">
             <a href="#download" class="store-btn">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.11 1.85-.98 2.96 1.07.08 2.13-.53 2.8-1.34z"/></svg>
               <div>
-                <small data-i18n="store_soon">In arrivo su</small>
+                <small data-i18n="store_soon">Coming to</small>
                 <strong>App Store (SOON)</strong>
               </div>
             </a>
@@ -788,7 +779,7 @@
             <a href="#download" class="store-btn">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
               <div>
-                <small data-i18n="store_soon">In arrivo su</small>
+                <small data-i18n="store_soon">Coming to</small>
                 <strong>Google Play (SOON)</strong>
               </div>
             </a>
@@ -801,16 +792,15 @@
   <footer>
     <div class="container foot-row">
       <div>
-        <strong style="color: #ffffff;">LiveCue <span class="pro-accent">PRO</span></strong> • v2.5 —
-        <span data-i18n="foot_tag">Progettata per musicisti, live band e tecnici del suono.</span>
+        <strong style="color: #ffffff;">LiveCue PRO</strong> • v2.5 —
+        <span data-i18n="foot_tag">Built for musicians, live bands, and sound engineers.</span>
       </div>
       <div class="foot-links">
-        <a href="#privacy" id="openPriv" data-i18n="foot_priv">Privacy Policy &amp; Supporto</a>
-        <span>© 2026 LiveCue <span class="pro-accent">PRO</span></span>
+        <a href="#privacy" id="openPriv" data-i18n="foot_priv">Privacy Policy &amp; Support</a>
+        <span>© 2026 LiveCue PRO</span>
       </div>
     </div>
   </footer>
-
   <!-- LIGHTBOX -->
   <div class="overlay" id="lbOverlay">
     <div class="lb-wrap">
@@ -823,76 +813,20 @@
   <div class="overlay" id="privOverlay">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>Privacy Policy &amp; Supporto — LiveCue <span class="pro-accent">PRO</span></strong>
+        <strong data-i18n="priv_head">Privacy Policy &amp; Support — LiveCue PRO</strong>
         <button class="x-btn" id="closePriv">✕</button>
       </div>
-      <h4 data-i18n="ph1">1. Architettura Dati 100% Locale</h4>
-      <p data-i18n="pp1">LiveCue PRO opera esclusivamente in modalità local-first. Scalette, testi, partiture PDF, preset MIDI, stage plot, rendiconti GigSplit e inventari Gear Vault restano unicamente nella memoria interna del dispositivo. Non utilizziamo server cloud proprietari né raccogliamo o cediamo dati personali.</p>
-      <h4 data-i18n="ph2">2. Permessi Hardware del Dispositivo</h4>
-      <p data-i18n="pp2">Microfono, fotocamera, libreria foto, Bluetooth e rete locale vengono utilizzati esclusivamente su richiesta esplicita per accordatore, fonometro, allegati spartiti, periferiche MIDI e sincronizzazione P2P sul palco.</p>
-      <h4 data-i18n="ph3">3. Contatti &amp; Supporto</h4>
-      <p data-i18n="pp3">Per assistenza tecnica o richieste stampa: support@livecuepro.com</p>
+      <h4 data-i18n="ph1">1. 100% Local Data Architecture</h4>
+      <p data-i18n="pp1">LiveCue PRO operates strictly on a local-first architecture. Setlists, lyrics, PDF scores, MIDI presets, stage plots, GigSplit logs, and Gear Vault inventories stay exclusively on your device's internal storage. We operate no proprietary cloud servers and never collect or sell personal data.</p>
+      <h4 data-i18n="ph2">2. Device Hardware Permissions</h4>
+      <p data-i18n="pp2">Microphone, camera, photo library, Bluetooth, and local network access are used solely when explicitly triggered for the tuner, dB meter, score attachments, MIDI hardware, and P2P stage sync.</p>
+      <h4 data-i18n="ph3">3. Contact &amp; Support</h4>
+      <p data-i18n="pp3">For technical support or press inquiries: support@livecuepro.com</p>
     </div>
   </div>
 
   <script>
     const i18n = {
-      it: {
-        nav_preview: "Anteprima App",
-        nav_features: "Funzioni",
-        nav_stage: "Affidabilità Palco",
-        nav_download: "Download",
-        nav_cta: "Ottieni l'App →",
-        hero_badge: "✨ RELEASE 2.5 • iOS & ANDROID",
-        hero_title: 'LiveCue <span class="pro-accent">PRO</span>: gestisci l\'intero spettacolo dal vivo da un\'unica app pronta per il palco.',
-        hero_sub: "Setlist sincronizzate, testi e accordi con auto-scroll, partiture PDF con annotazioni vettoriali, automazione MIDI Program Change, schede tecniche per il fonico e ripartizione cachet. Progettata per operare al 100% offline.",
-        store_soon: "In arrivo su",
-        chk_1: "100% Offline-First",
-        chk_2: "MIDI Program Change",
-        chk_3: "Sync Palco P2P",
-        chk_4: "Zero Vincoli Cloud",
-        show_eye: "VETRINA INTERATTIVA",
-        show_title: "Progettata per palchi bui e soundcheck rapidi.",
-        show_sub: "Seleziona un modulo per esplorare l'interfaccia operativa di LiveCue PRO su tablet e smartphone.",
-        tab_1: "1. Setlist & Testi Live",
-        tab_2: "2. Partiture PDF & Penna",
-        tab_3: "3. Stage Plot",
-        tab_4: "4. Canali & Input List",
-        tab_5: "5. Sync Live Band",
-        tab_6: "6. Utility da Palco",
-        feat_eye: "TUTTO IN UN UNICO AMBIENTE",
-        feat_title: "Sei strumenti professionali pensati per chi lavora dal vivo.",
-        f1_t: "Setlist, Testi Live & MIDI",
-        f1_d: "Importazione rapida di testi e accordi, trasposizione istantanea per semitoni (EN e IT), auto-scroll fluido, click visivo BPM e invio automatico di Program Change e Bank Select MIDI con comando Panic.",
-        f2_t: "Partiture PDF & Annotazioni",
-        f2_d: "Carica PDF multipagina o foto spartito con scorrimento immediato, oppure annota diteggiature e dinamiche a mano libera con penna ed evidenziatore ancorati al foglio, oltre al pentagramma integrato.",
-        f3_t: "P2P Live Band Sync",
-        f3_d: "Collega tutti i tablet sul palco tramite codice stanza a 4 caratteri. Cambi brano e avvisi visivi Live Cue si sincronizzano in tempo reale mantenendo intatte le note personali di ciascun musicista.",
-        f4_t: "Stage Plot & Input List",
-        f4_d: "Pianta palco visiva drag & drop, tabella canali mixer FOH, mandate monitor Aux ed esportazione di schede tecniche PDF in formato A4 impaginate per il fonico.",
-        f5_t: "Suite Utility da Palco",
-        f5_d: "Metronomo di precisione Tap-Tempo, accordatore cromatico microfonico, timer coprifuoco ad alta visibilità e fonometro dB per il monitoraggio dei livelli sonori.",
-        f6_t: "GigSplit & Gear Vault",
-        f6_d: "Ripartizione chiara dei cachet al netto di spese e cassa band, affiancata all'inventario strumentazione con numeri di serie, foto matricole, checklist carico e report assicurativi.",
-        st_eye: "PROGETTATA PER I LIVE REALI",
-        st_t: "Nessun Wi-Fi nel club sotterraneo? Nessun problema.",
-        st_d: "A differenza delle app esclusivamente cloud che si bloccano quando cade il segnale nel locale, LiveCue PRO archivia ogni brano, partitura PDF, preset MIDI, stage plot e rendiconto direttamente sul dispositivo. Per la sincronizzazione tra band basta un hotspot telefonico o la rete locale in pochi secondi.",
-        p1_t: "Pedaliere Bluetooth & MIDI",
-        p1_d: "AirTurn, PageFlip, iRig, frecce tastiera e controller MIDI standard",
-        p2_t: "Backup JSON in 1 Click",
-        p2_d: "Trasferisci e condividi l'intero archivio della band tra dispositivi",
-        cta_t: 'Sali sul palco con LiveCue <span class="pro-accent">PRO</span>',
-        cta_d: "Sviluppata nativamente per iPad, iPhone, tablet e smartphone Android. Disponibile a breve su App Store e Google Play.",
-        foot_tag: "Progettata per musicisti, live band e tecnici del suono.",
-        foot_priv: "Privacy Policy & Supporto",
-        ph1: "1. Architettura Dati 100% Locale",
-        pp1: "LiveCue PRO opera esclusivamente in modalità local-first. Scalette, testi, partiture PDF, preset MIDI, stage plot, rendiconti GigSplit e inventari Gear Vault restano unicamente nella memoria interna del dispositivo. Non utilizziamo server cloud proprietari né raccogliamo o cediamo dati personali.",
-        ph2: "2. Permessi Hardware del Dispositivo",
-        pp2: "Microfono, fotocamera, libreria foto, Bluetooth e rete locale vengono utilizzati esclusivamente su richiesta esplicita per accordatore, fonometro, allegati spartiti, periferiche MIDI e sincronizzazione P2P sul palco.",
-        ph3: "3. Contatti & Supporto",
-        pp3: "Per assistenza tecnica o richieste stampa: support@livecuepro.com"
-      },
-
       en: {
         nav_preview: "App Preview",
         nav_features: "Features",
@@ -900,8 +834,8 @@
         nav_download: "Download",
         nav_cta: "Get the App →",
         hero_badge: "✨ RELEASE 2.5 • iOS & ANDROID",
-        hero_title: 'LiveCue <span class="pro-accent">PRO</span>: Run Your Entire Live Show From One Stage-Ready App.',
-        hero_sub: "Synced setlists, auto-scroll lyrics & chords, vector-annotated PDF scores, automated MIDI Program Change, sound engineer stage plots, and gig payout splits. Engineered to run 100% offline.",
+        hero_title: "Run Your Entire Live Show From One Stage-Ready App.",
+        hero_sub: "Synced setlists, auto-scroll lyrics & chords, PDF score annotations, automated MIDI Program Change, sound engineer stage plots, and gig payout splits. Built to work 100% offline.",
         store_soon: "Coming to",
         chk_1: "100% Offline-First",
         chk_2: "MIDI Program Change",
@@ -909,7 +843,7 @@
         chk_4: "Zero Cloud Lock-In",
         show_eye: "INTERACTIVE APP SHOWCASE",
         show_title: "Designed for dark stages and fast soundchecks.",
-        show_sub: "Switch between modules to preview how LiveCue PRO operates on tablets and smartphones.",
+        show_sub: "Switch between modules to preview how LiveCue PRO operates on tablets and phones.",
         tab_1: "1. Setlist & Live Lyrics",
         tab_2: "2. PDF Scores & Pen",
         tab_3: "3. Stage Plot",
@@ -919,50 +853,103 @@
         feat_eye: "EVERYTHING IN ONE PLACE",
         feat_title: "Six professional tools built for working bands.",
         f1_t: "Setlists, Live Lyrics & MIDI",
-        f1_d: "Fast import of lyrics & chords, instant semitone key transposition (EN & IT), smooth auto-scroll, per-song BPM visual click, and automated MIDI Program Change & Bank Select with Panic safeguard.",
+        f1_d: "Import lyrics & chords, transpose keys by semitones (EN & IT), run per-song BPM visual click, smooth auto-scroll, and automated MIDI Program Change & Bank Select with Panic control.",
         f2_t: "PDF Scores & Freehand Pen",
         f2_d: "Load multi-page PDFs or sheet photos in instant scroll mode, or mark fingerings and dynamics directly with pen & highlighter anchored to the page, plus built-in staff paper.",
         f3_t: "P2P Live Band Sync",
-        f3_d: "Link every tablet on stage with a 4-character room code. Song changes and flashing Live Cue alerts sync in real time while keeping personal annotations intact.",
+        f3_d: "Link every tablet on stage with a 4-character room code. Song changes and flashing Live Cue alerts sync in real time while preserving each musician's personal notes.",
         f4_t: "Stage Plot & Input List",
-        f4_d: "Visual drag & drop stage layout, FOH mixer channel patch list, Aux monitor sends, and clean A4 PDF technical rider export for sound engineers.",
+        f4_d: "Visual drag & drop stage layout, mixer channel patch list, Aux monitor sends, and clean A4 PDF technical rider export formatted for sound engineers.",
         f5_t: "Stage Utility Suite",
         f5_d: "Precision Tap-Tempo metronome, chromatic mic tuner, high-visibility venue curfew countdown clock, and live dB sound level meter.",
         f6_t: "GigSplit & Gear Vault",
-        f6_d: "Transparent gig payout splits net of expenses & band fund, paired with an equipment inventory featuring serial numbers, photos, load-out checklists, and insurance reports.",
+        f6_d: "Split gig fees transparently after expenses & band fund, and store instrument serial numbers, photos, load-out checklists, and theft insurance reports.",
         st_eye: "ENGINEERED FOR REAL GIGS",
         st_t: "No Wi-Fi in the basement venue? Zero problem.",
         st_d: "Unlike cloud-only apps that freeze when venue signal drops, LiveCue PRO stores every song, PDF chart, MIDI preset, stage plot, and payout log locally on your device. Need stage sync? Connect via any phone hotspot or venue Wi-Fi in seconds.",
         p1_t: "Bluetooth & MIDI Pedals",
         p1_d: "AirTurn, PageFlip, iRig, keyboard arrows & standard MIDI controllers",
         p2_t: "1-Click JSON Backup",
-        p2_d: "Transfer and share full band archives across devices",
-        cta_t: 'Take the stage with LiveCue <span class="pro-accent">PRO</span>',
+        p2_d: "Transfer full band archives across devices",
+        cta_t: "Take the stage with LiveCue PRO",
         cta_d: "Built natively for iPad, iPhone, and Android tablets & phones. Launching soon on App Store and Google Play.",
         foot_tag: "Built for musicians, live bands, and sound engineers.",
         foot_priv: "Privacy Policy & Support",
+        priv_head: "Privacy Policy & Support — LiveCue PRO",
         ph1: "1. 100% Local Data Architecture",
         pp1: "LiveCue PRO operates strictly on a local-first architecture. Setlists, lyrics, PDF scores, MIDI presets, stage plots, GigSplit logs, and Gear Vault inventories stay exclusively on your device's internal storage. We operate no proprietary cloud servers and never collect or sell personal data.",
         ph2: "2. Device Hardware Permissions",
         pp2: "Microphone, camera, photo library, Bluetooth, and local network access are used solely when explicitly triggered for the tuner, dB meter, score attachments, MIDI hardware, and P2P stage sync.",
         ph3: "3. Contact & Support",
         pp3: "For technical support or press inquiries: support@livecuepro.com"
+      },
+      it: {
+        nav_preview: "Anteprima App",
+        nav_features: "Funzioni",
+        nav_stage: "Affidabilità Palco",
+        nav_download: "Download",
+        nav_cta: "Ottieni l'App →",
+        hero_badge: "✨ RELEASE 2.5 • iOS & ANDROID",
+        hero_title: "Gestisci l'intero spettacolo dal vivo da un'unica app pronta per il palco.",
+        hero_sub: "Setlist sincronizzate, testi e accordi con auto-scroll, partiture PDF annotate, automazione MIDI Program Change, stage plot per il fonico e ripartizione cachet. Progettata per operare al 100% offline.",
+        store_soon: "In arrivo su",
+        chk_1: "100% Offline-First",
+        chk_2: "MIDI Program Change",
+        chk_3: "Sync Palco P2P",
+        chk_4: "Zero Vincoli Cloud",
+        show_eye: "VETRINA INTERATTIVA",
+        show_title: "Progettata per palchi bui e soundcheck rapidi.",
+        show_sub: "Seleziona un modulo per esplorare come LiveCue PRO opera su tablet e smartphone.",
+        tab_1: "1. Setlist & Testi Live",
+        tab_2: "2. Partiture PDF & Penna",
+        tab_3: "3. Stage Plot",
+        tab_4: "4. Canali & Input List",
+        tab_5: "5. Sync Live Band",
+        tab_6: "6. Utility da Palco",
+        feat_eye: "TUTTO IN UN UNICO AMBIENTE",
+        feat_title: "Sei strumenti professionali pensati per chi lavora dal vivo.",
+        f1_t: "Setlist, Testi Live & MIDI",
+        f1_d: "Importa testi e accordi, trasponi tonalità per semitoni (EN e IT), usa il click visivo BPM per singolo brano, auto-scroll fluido e invio automatico di MIDI Program Change e Bank Select con comando Panic.",
+        f2_t: "Partiture PDF & Annotazioni",
+        f2_d: "Carica PDF multipagina o foto spartito in scorrimento immediato, oppure segna diteggiature e dinamiche con penna ed evidenziatore ancorati alla pagina, più pentagramma integrato.",
+        f3_t: "P2P Live Band Sync",
+        f3_d: "Collega ogni tablet sul palco con un codice stanza a 4 caratteri. Cambi brano e avvisi visivi Live Cue si sincronizzano in tempo reale preservando le note personali di ciascun musicista.",
+        f4_t: "Stage Plot & Input List",
+        f4_d: "Pianta palco visiva drag & drop, tabella canali mixer, mandate monitor Aux ed esportazione di schede tecniche PDF in formato A4 impaginate per il fonico.",
+        f5_t: "Suite Utility da Palco",
+        f5_d: "Metronomo di precisione Tap-Tempo, accordatore cromatico microfonico, timer coprifuoco ad alta visibilità e fonometro dB live.",
+        f6_t: "GigSplit & Gear Vault",
+        f6_d: "Ripartisci i cachet in modo trasparente al netto di spese e cassa band, e archivia numeri di serie degli strumenti, foto, checklist di carico e report assicurativi.",
+        st_eye: "PROGETTATA PER I LIVE REALI",
+        st_t: "Nessun Wi-Fi nel club sotterraneo? Nessun problema.",
+        st_d: "A differenza delle app esclusivamente cloud che si bloccano quando cade il segnale nel locale, LiveCue PRO archivia ogni brano, partitura PDF, preset MIDI, stage plot e rendiconto direttamente sul dispositivo. Serve la sincronizzazione sul palco? Collegati tramite hotspot o rete locale in pochi secondi.",
+        p1_t: "Pedaliere Bluetooth & MIDI",
+        p1_d: "AirTurn, PageFlip, iRig, frecce tastiera e controller MIDI standard",
+        p2_t: "Backup JSON in 1 Click",
+        p2_d: "Trasferisci interi archivi della band tra dispositivi",
+        cta_t: "Sali sul palco con LiveCue PRO",
+        cta_d: "Sviluppata nativamente per iPad, iPhone, tablet e smartphone Android. In arrivo su App Store e Google Play.",
+        foot_tag: "Progettata per musicisti, live band e tecnici del suono.",
+        foot_priv: "Privacy Policy & Supporto",
+        priv_head: "Privacy Policy & Supporto — LiveCue PRO",
+        ph1: "1. Architettura Dati 100% Locale",
+        pp1: "LiveCue PRO opera esclusivamente su architettura local-first. Setlist, testi, partiture PDF, preset MIDI, stage plot, rendiconti GigSplit e inventari Gear Vault restano unicamente nella memoria interna del dispositivo. Non utilizziamo server cloud proprietari né raccogliamo o cediamo dati personali.",
+        ph2: "2. Permessi Hardware del Dispositivo",
+        pp2: "Microfono, fotocamera, libreria foto, Bluetooth e rete locale vengono utilizzati esclusivamente su richiesta esplicita per accordatore, fonometro, allegati spartiti, periferiche MIDI e sync P2P sul palco.",
+        ph3: "3. Contatti & Supporto",
+        pp3: "Per assistenza tecnica o richieste stampa: support@livecuepro.com"
       }
     };
 
-    let lang = "it";
+    let lang = "en";
     const langBtn = document.getElementById("langBtn");
     langBtn.addEventListener("click", () => {
-      lang = lang === "it" ? "en" : "it";
+      lang = lang === "en" ? "it" : "en";
       document.documentElement.lang = lang;
-      langBtn.textContent = lang === "it" ? "🌐 EN" : "🌐 IT";
+      langBtn.textContent = lang === "en" ? "🌐 IT" : "🌐 EN";
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (i18n[lang][key]) el.textContent = i18n[lang][key];
-      });
-      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-        const key = el.getAttribute("data-i18n-html");
-        if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
       });
     });
 
@@ -1009,4 +996,3 @@
   </script>
 </body>
 </html>
-
