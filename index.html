@@ -117,6 +117,21 @@
       border: 1px solid #3f3f46; width: 38px; height: 38px; border-radius: 50%;
       font-size: 18px; font-weight: 900;
     }
+        #privacyModal {
+      display: none; position: fixed; inset: 0; z-index: 110;
+      background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    #privacyModal.open { display: flex; }
+    .privacy-card {
+      background: #18181b; border: 1px solid #3f3f46; border-radius: 20px;
+      max-width: 680px; width: 100%; max-height: 85vh; overflow-y: auto;
+      padding: 24px; color: #e4e4e7; font-size: 13px; line-height: 1.65;
+    }
+    .privacy-card h3 { color: #fcd34d; font-size: 18px; margin: 0 0 8px; font-weight: 900; }
+    .privacy-card h4 { color: #34d399; font-size: 14px; margin: 16px 0 4px; font-weight: 800; }
+    .privacy-card p { margin: 0 0 8px; color: #d4d4d8; }
+
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .stage-box { padding: 24px; }
@@ -366,13 +381,27 @@
     <img id="imgModalTarget" src="" alt="Full screen preview" />
   </div>
 
+    <div id="privacyModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="privacy-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #27272a; padding-bottom:12px; margin-bottom:14px;">
+        <h3 id="privTitle" style="margin:0;">Privacy Policy & Support — LiveCue PRO</h3>
+        <button type="button" onclick="document.getElementById('privacyModal').classList.remove('open')" style="background:#27272a; color:#fff; border:none; border-radius:10px; padding:6px 12px; font-weight:900; cursor:pointer;">✕</button>
+      </div>
+      <div id="privBody"></div>
+    </div>
+  </div>
+
   <footer>
     <div class="footer-inner">
-      <div style="font-weight:900; color:#e4e4e7;">LiveCue <span style="color:#34d399;">PRO</span> • v2.3</div>
+      <div style="font-weight:900; color:#e4e4e7;">LiveCue <span style="color:#34d399;">PRO</span> • v2.5</div>
       <div data-i18n="footerTag">Built for musicians, live bands, and sound engineers.</div>
-      <div>© 2026 LiveCue PRO</div>
+      <div style="display:flex; gap:14px; align-items:center;">
+        <button type="button" onclick="openPrivacy()" style="background:none; border:none; color:#34d399; font-weight:700; cursor:pointer; font-size:13px; padding:0;">Privacy Policy & Support</button>
+        <span>© 2026 LiveCue PRO</span>
+      </div>
     </div>
   </footer>
+
 
   <script>
     const DICT = {
@@ -473,6 +502,43 @@
 
     let currentLang = "en";
     let currentScreen = 0;
+        function openPrivacy() {
+      const isIt = currentLang === "it";
+      document.getElementById("privTitle").textContent = isIt
+        ? "Informativa sulla Privacy & Supporto — LiveCue PRO"
+        : "Privacy Policy & Support — LiveCue PRO";
+      document.getElementById("privBody").innerHTML = isIt
+        ? `
+          <p><strong>Ultimo aggiornamento:</strong> Dicembre 2026</p>
+          <p>LiveCue PRO è progettata secondo il principio <em>Privacy by Design</em> e funzionamento 100% offline. <strong>Non raccogliamo, non archiviamo su server esterni, non vendiamo e non condividiamo alcun dato personale con terze parti.</strong></p>
+          <h4>1. Archiviazione Locale dei Dati</h4>
+          <p>Tutti i contenuti inseriti nell'app (scalette, testi, accordi, spartiti PDF, configurazioni MIDI, schede tecniche, rendiconti GigSplit, fotografie e inventario Gear Vault) sono memorizzati esclusivamente nella memoria locale del tuo dispositivo. L'utente mantiene il pieno controllo dei propri file tramite le funzioni integrate di Esportazione/Importazione Backup e Svuota Dati.</p>
+          <h4>2. Permessi del Dispositivo</h4>
+          <p>• <strong>Microfono:</strong> utilizzato esclusivamente in tempo reale per l'Accordatore Cromatico e il Fonometro dB. Nessun flusso audio viene mai registrato o trasmesso all'esterno.<br>
+          • <strong>Fotocamera e Galleria:</strong> utilizzati unicamente su iniziativa dell'utente per allegare foto degli strumenti nel Gear Vault o spartiti fotografici.<br>
+          • <strong>Bluetooth e USB MIDI:</strong> utilizzati localmente per comunicare con pedaliere page-turner e strumenti musicali compatibili.</p>
+          <h4>3. Funzione Sync Live Band</h4>
+          <p>Quando avvii o partecipi volontariamente a una stanza Sync tramite codice temporaneo a 4 caratteri, i titoli della scaletta e gli avvisi di palco vengono trasmessi in tempo reale solo tra i dispositivi partecipanti a quella sessione, senza alcuna registrazione permanente.</p>
+          <h4>4. Contatti & Supporto</h4>
+          <p>Per assistenza tecnica o domande relative alla privacy puoi contattarci all'indirizzo: <strong style="color:#fcd34d;">support@livecuepro.com</strong></p>
+        `
+        : `
+          <p><strong>Last Updated:</strong> December 2026</p>
+          <p>LiveCue PRO is built with a strict <em>Privacy by Design</em>, offline-first architecture. <strong>We do not collect, store on external servers, sell, or share any personal data with third parties.</strong></p>
+          <h4>1. Local-Only Data Storage</h4>
+          <p>All content created in the app (setlists, lyrics, chords, PDF scores, MIDI presets, stage plots, GigSplit logs, photographs, and Gear Vault inventory) is stored exclusively on your device's local storage. You retain full ownership and control via the built-in Backup Export/Import and Clear Data tools.</p>
+          <h4>2. Device Permissions</h4>
+          <p>• <strong>Microphone:</strong> accessed strictly in real time for the Chromatic Tuner and dB Sound Meter. No audio is ever recorded or transmitted.<br>
+          • <strong>Camera & Photo Library:</strong> accessed only when you choose to attach instrument/serial photos in Gear Vault or score images.<br>
+          • <strong>Bluetooth & USB MIDI:</strong> used locally to communicate with page-turner pedals and MIDI hardware.</p>
+          <h4>3. Live Band Sync</h4>
+          <p>When you voluntarily start or join a Sync session using a temporary 4-character room code, setlist titles and live stage cues are relayed in real time strictly between connected session participants with no permanent server storage.</p>
+          <h4>4. Contact & Support</h4>
+          <p>For technical support or privacy inquiries, please contact us at: <strong style="color:#fcd34d;">support@livecuepro.com</strong></p>
+        `;
+      document.getElementById("privacyModal").classList.add("open");
+    }
+
     function openZoom(src) {
       document.getElementById("imgModalTarget").src = src;
       document.getElementById("imgModal").classList.add("open");
